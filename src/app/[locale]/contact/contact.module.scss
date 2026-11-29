@@ -1,0 +1,134 @@
+@use '../../../styles/tokens' as *;
+
+.eyebrow {
+  @include eyebrow;
+}
+
+.hero {
+  @include inner;
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  padding-top: calc(var(--header-height) + clamp(48px, 7vw, 104px));
+  padding-bottom: $section-space-tight;
+
+  h1 {
+    @include display;
+    max-width: 18ch;
+  }
+
+  p {
+    max-width: 56ch;
+    color: $muted;
+    font-size: 18px;
+    line-height: 1.75;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.main {
+  @include inner;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px clamp(40px, 6vw, 96px);
+  padding-bottom: $section-space;
+
+  @include down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reach h2 {
+  @include heading;
+  font-size: clamp(28px, 3vw, 44px);
+}
+
+.person {
+  margin: 10px 0 28px;
+  color: $muted;
+}
+
+.details {
+  border-top: 1px solid $border;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 24px;
+  align-items: start;
+  gap: 16px;
+  min-height: 64px;
+  padding-block: 20px;
+  border-bottom: 1px solid $border;
+
+  @include down(sm) {
+    grid-template-columns: minmax(0, 1fr) 24px;
+
+    .label {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+a.row:hover .value {
+  color: $primary;
+}
+
+.label {
+  color: $muted;
+  font-size: 14px;
+}
+
+.value {
+  display: grid;
+  gap: 4px;
+  font-family: var(--font-heading);
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-style: normal;
+  line-height: 1.35;
+  transition: color 0.2s ease;
+}
+
+.arrow {
+  margin-top: 6px;
+  color: $accent-text;
+}
+
+.mapLink {
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
+  background: $surface-muted;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.map {
+  @include inner;
+  padding-bottom: $section-space;
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: clamp(320px, 45vw, 520px);
+    border: 0;
+    filter: grayscale(0.35);
+  }
+}

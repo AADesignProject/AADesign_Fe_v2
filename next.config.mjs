@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const staticContent = require('./src/data/static-content.json');
+const staticContent = require('./src/content/static-content.json');
 
 const toSlugSegment = (value) =>
   value
@@ -17,35 +17,25 @@ const getProjectSlug = (project) =>
   toSlugSegment([project.name, project.address].filter(Boolean).join(' ')) ||
   project._id;
 
+// Old ID / slug URLs -> current slug, in one hop for every language prefix.
 const redirectsToSlug = (from, project) => {
   const slug = getProjectSlug(project);
 
   return [
+    { source: `/construction/${from}`, destination: `/construction/${slug}` },
     {
-      source: `/construction/${from}`,
+      source: `/vi/construction/${from}`,
       destination: `/construction/${slug}`,
-      permanent: true,
-      locale: false,
     },
     {
       source: `/en/construction/${from}`,
       destination: `/en/construction/${slug}`,
-      permanent: true,
-      locale: false,
-    },
-    {
-      source: `/vi/construction/${from}`,
-      destination: `/construction/${slug}`,
-      permanent: true,
-      locale: false,
     },
     {
       source: `/en/en/construction/${from}`,
       destination: `/en/construction/${slug}`,
-      permanent: true,
-      locale: false,
     },
-  ];
+  ].map((rule) => ({ ...rule, permanent: true }));
 };
 
 const projectIdRedirects = staticContent.projects.flatMap((project) =>
@@ -67,17 +57,15 @@ const legacySlugRedirects = Object.entries(legacySlugs).flatMap(
     )
 );
 
-// Next only strips one locale prefix, so /en/en/x renders as a copy of /en/x.
-// Send it to the real URL (after the ID rules, which are exact).
-// Not done for /vi/x: `locale: false` rules also see the default-locale
-// prefix, so /vi/:path* -> /:path* would loop. Canonical tags cover /vi/x.
+// vi lives at the root, so /vi/x is a duplicate of /x; /en/en/x of /en/x.
+// Config redirects run once on the incoming URL, before the rewrites below,
+// so these cannot loop. They come after the exact ID rules above.
 const duplicateLocaleRedirects = [
-  {
-    source: '/en/en/:path*',
-    destination: '/en/:path*',
-    permanent: true,
-    locale: false,
-  },
+  { source: '/vi', destination: '/', permanent: true },
+  { source: '/vi/:path*', destination: '/:path*', permanent: true },
+  { source: '/en/en/:path*', destination: '/en/:path*', permanent: true },
+  // The old Pages Router served the sitemap from here.
+  { source: '/api/sitemap', destination: '/sitemap.xml', permanent: true },
 ];
 
 // Project photos move to this CDN when set (same variable as resolveImageUrl).
@@ -104,13 +92,10 @@ const contentSecurityPolicy = [
 
 const nextConfig = {
   reactStrictMode: true,
-  i18n: {
-    locales: ['en', 'vi'],
-    defaultLocale: 'vi',
-    // Without this `/` redirects English browsers to /en, so one URL would
-    // serve two languages.
-    localeDetection: false,
-  },
+  // Root layouts live under app/[locale], so the 404 page is app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
+  // Next 16 writes an AGENTS.md into the repo on `next dev` otherwise.
+  agentRules: false,
   images: {
     remotePatterns: [
       {
@@ -132,8 +117,8 @@ const nextConfig = {
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     dangerouslyAllowSVG: false,
     formats: ['image/webp'],
-    // Next 16 only allows quality 75 unless listed; the pages use 80/85/90.
-    qualities: [75, 80, 85, 90],
+    // Next 16 only allows quality 75 unless listed; heroes use 80.
+    qualities: [75, 80],
     // Vercel bills per image transformation. Photo file names carry a
     // timestamp, so a changed photo gets a new URL and a long TTL is safe.
     minimumCacheTTL: 2678400,
@@ -141,8 +126,20 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
+  // App Router has no i18n config: pages live under app/[locale]. vi URLs
+  // have no prefix, so everything that is not /en/..., a file or a static
+  // route (sitemap.xml, api/*) is served from /vi/... internally.
+  // afterFiles: public/, _next/* and static routes are matched first.
   async rewrites() {
-    return [{ source: '/sitemap.xml', destination: '/api/sitemap' }];
+    return {
+      afterFiles: [
+        { source: '/', destination: '/vi' },
+        {
+          source: '/:first((?!(?:en|api|_next|_vercel)(?:/|$))[^/.]+)/:rest*',
+          destination: '/vi/:first/:rest*',
+        },
+      ],
+    };
   },
   async redirects() {
     return [

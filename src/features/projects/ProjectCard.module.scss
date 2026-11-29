@@ -1,0 +1,60 @@
+@use '../../styles/tokens' as *;
+
+.card {
+  display: block;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: $surface-muted;
+
+  img {
+    object-fit: cover;
+    transition: transform 1s $ease-out;
+  }
+}
+
+.caption {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.25;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  color: $muted;
+  font-size: 13px;
+  line-height: 1.5;
+
+  span + span::before {
+    margin-right: 16px;
+    color: $accent;
+    content: '·';
+  }
+}
+
+@media (hover: hover) {
+  .card:hover,
+  .card:focus-visible {
+    .frame img {
+      transform: scale(1.05);
+    }
+
+    .name {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 6px;
+    }
+  }
+}

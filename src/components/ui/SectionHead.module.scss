@@ -1,0 +1,45 @@
+@use '../../styles/tokens' as *;
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.text {
+  display: grid;
+  gap: 18px;
+  max-width: 62rem;
+}
+
+.eyebrow {
+  @include eyebrow;
+}
+
+.title {
+  @include heading;
+}
+
+.display {
+  @include display;
+}
+
+.lead {
+  max-width: 60ch;
+  color: $muted;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.dark {
+  .eyebrow {
+    color: $accent-light;
+  }
+
+  .lead {
+    color: $muted-light;
+  }
+}

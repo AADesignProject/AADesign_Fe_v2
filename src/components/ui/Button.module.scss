@@ -1,0 +1,96 @@
+@use '../../styles/tokens' as *;
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    text-decoration-color 0.25s ease;
+}
+
+.solid,
+.light,
+.outline,
+.outlineLight {
+  padding: 0 28px;
+  border: 1px solid transparent;
+}
+
+.solid {
+  background: $primary-dark;
+  color: $white;
+
+  &:hover,
+  &:focus-visible {
+    background: $ink;
+  }
+}
+
+.light {
+  background: $surface;
+  color: $ink;
+
+  &:hover,
+  &:focus-visible {
+    background: $accent-light;
+  }
+}
+
+.outline {
+  border-color: rgba(23, 23, 20, 0.35);
+  color: $ink;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $ink;
+    background: $ink;
+    color: $white;
+  }
+}
+
+.outlineLight {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: $white;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $white;
+    background: $white;
+    color: $ink;
+  }
+}
+
+.link,
+.linkLight {
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+}
+
+.link {
+  color: $ink;
+  text-decoration-color: rgba(23, 23, 20, 0.35);
+}
+
+.linkLight {
+  color: $white;
+  text-decoration-color: rgba(255, 255, 255, 0.55);
+}
+
+.link,
+.linkLight {
+  &:hover,
+  &:focus-visible {
+    text-decoration-color: currentColor;
+  }
+}

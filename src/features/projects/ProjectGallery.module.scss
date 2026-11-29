@@ -1,0 +1,137 @@
+@use '../../styles/tokens' as *;
+
+.gallery {
+  display: grid;
+  gap: 12px;
+}
+
+.main {
+  width: 100%;
+
+  :global(.swiper-button-prev),
+  :global(.swiper-button-next) {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(252, 249, 243, 0.9);
+    color: $ink;
+
+    &::after {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+
+.slide {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  background: $surface-muted;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+}
+
+.thumbs {
+  width: 100%;
+}
+
+.thumb {
+  width: 120px !important;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+
+  &:global(.swiper-slide-thumb-active),
+  &:hover {
+    opacity: 1;
+  }
+
+  img {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+  }
+}
+
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: rgba(13, 13, 11, 0.96);
+  color: $white;
+
+  &::backdrop {
+    background: rgba(13, 13, 11, 0.96);
+  }
+}
+
+.lightboxImage {
+  position: absolute;
+  inset: 72px clamp(16px, 6vw, 96px);
+
+  img {
+    object-fit: contain;
+  }
+}
+
+.counter {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  transform: translateX(-50%);
+}
+
+.close,
+.arrow {
+  position: absolute;
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: $white;
+  font-size: 24px;
+  transition: background-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.22);
+  }
+}
+
+.close {
+  top: 16px;
+  right: 16px;
+}
+
+.arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.prev {
+  left: 12px;
+}
+
+.next {
+  right: 12px;
+}

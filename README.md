@@ -1,6 +1,6 @@
 # AA Design – aa-design.vn
 
-Website giới thiệu AA Design. Next.js 16 (Pages Router), React 18, TypeScript, SCSS modules, hai ngôn ngữ `vi` (mặc định) và `en`.
+Website giới thiệu AA Design. Next.js 16 (App Router), React 19, TypeScript, SCSS modules, hai ngôn ngữ `vi` (mặc định, không có tiền tố URL) và `en` (`/en/...`).
 
 ## Yêu cầu
 
@@ -20,15 +20,14 @@ npm run format  # Prettier cho src/, scripts/ và các file *.mjs ở gốc
 
 Hook pre-commit chạy `npm run lint && npm run build`.
 
-## Kiểm tra nhanh
+## Kiểm tra SEO
 
-Các script trong `scripts/` kiểm tra i18n, header, hero, liên hệ nổi, loading và SEO:
+`scripts/check-seo.mjs` đọc `/sitemap.xml` của một site đang chạy và kiểm tra từng trang: status 200, canonical, hreflang vi/en/x-default, một `<h1>`, `lang`, link sang ngôn ngữ kia, JSON-LD hợp lệ, không có nội dung bị ẩn bằng `opacity:0`, title/description không trùng.
 
 ```bash
-for s in scripts/check-*.mjs; do node "$s"; done
+npm run build && npm start
+node scripts/check-seo.mjs http://localhost:3000
 ```
-
-`check-seo-output.mjs` đọc HTML đã build nên cần chạy `npm run build` trước.
 
 ## Biến môi trường
 
@@ -48,18 +47,24 @@ Nằm trong bundle trình duyệt, không đặt bí mật ở đây.
 
 ```
 src/
-  pages/            route (index, construction, contact, profile, api/sitemap)
-  component-page/   section riêng của trang chủ
-  components/       header, footer, layout, SEO...
-  styles/           *.module.scss (alias @/scss/*)
-  data/             nội dung dự án (static-content.json, project-content.json)
-  locales/          bản dịch vi/en
-  utils/            slug, SEO, schema, gsap...
-public/             ảnh, robots.txt, llms.txt
-scripts/            các script check-*
+  app/
+    [locale]/         layout gốc theo ngôn ngữ + các trang (home, profile, services,
+                      construction, construction/[slug], contact)
+    global-not-found.tsx  trang 404 song ngữ
+    sitemap.ts        /sitemap.xml (hreflang + ảnh)
+  components/         layout/ (Header, Footer, LanguageSwitch, ...), ui/ (Button, SectionHead, Parallax)
+  features/           section theo trang: home/, projects/, shared/ (CTA, quy trình, FAQ, số liệu)
+  lib/                i18n, dictionary, seo, projects, project-seo, images, gsap
+  content/            static-content.json (dự án), project-content.json (mô tả dự án),
+                      locales/vi.json + en.json, site.ts (điện thoại, Zalo, email), testimonials.json
+  styles/             _tokens.scss (màu, khoảng cách, breakpoint), globals.scss
+public/               ảnh, robots.txt, llms.txt
+scripts/              check-seo.mjs
 ```
 
-`/sitemap.xml` được sinh động từ dữ liệu dự án (`src/pages/api/sitemap.ts`, rewrite trong `next.config.mjs`).
+URL tiếng Việt không có tiền tố: `next.config.mjs` rewrite `/x` → `/vi/x` (nội bộ) và redirect 308 `/vi/x` → `/x`. Không thêm `loading.tsx` phía trên các trang: khi đó trang 404 sẽ trả status 200.
+
+Nội dung từng dự án (mô tả, phong cách, vật liệu, điểm nhấn, diện tích, năm) nằm trong `src/content/project-content.json`; `CONTENT_TODO.csv` là bản cùng nội dung để chủ trang duyệt và sửa.
 
 ## Deploy
 

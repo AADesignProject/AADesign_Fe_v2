@@ -1,0 +1,73 @@
+@use '../../styles/tokens' as *;
+
+.faq {
+  padding-block: $section-space-tight;
+}
+
+.inner {
+  @include inner;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px clamp(32px, 6vw, 96px);
+
+  @include down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.title {
+  @include heading;
+  font-size: clamp(30px, 3.4vw, 48px);
+}
+
+.list {
+  border-top: 1px solid $border;
+
+  details {
+    border-bottom: 1px solid $border;
+  }
+
+  summary {
+    position: relative;
+    display: block;
+    min-height: 44px;
+    padding: 24px 48px 24px 0;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: clamp(19px, 1.8vw, 23px);
+    line-height: 1.35;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    // Plus that turns into a minus when open.
+    &::before,
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      width: 16px;
+      height: 1px;
+      background: currentColor;
+      content: '';
+      transition: transform 0.25s ease;
+    }
+
+    &::after {
+      transform: rotate(90deg);
+    }
+  }
+
+  details[open] summary::after {
+    transform: rotate(0);
+  }
+
+  p {
+    max-width: 62ch;
+    padding-bottom: 26px;
+    color: $muted;
+    line-height: 1.75;
+  }
+}

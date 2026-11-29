@@ -1,0 +1,77 @@
+@use 'sass:map';
+
+// Design tokens: the single source for colour, rhythm and breakpoints.
+// Use in modules with `@use '<relative>/styles/tokens' as *;`.
+
+$primary: #4f6f52;
+$primary-dark: #24372a;
+$ink: #171714;
+$accent: #b98142; // decoration, large text and dark backgrounds only
+$accent-light: #e3c49a; // accent text on dark backgrounds
+$accent-text: #8a5a22; // small accent text on light backgrounds (>= 4.5:1)
+$surface: #fcf9f3;
+$surface-muted: #ebe8e2;
+$surface-warm: #f1ede8;
+$border: rgba(36, 55, 42, 0.16);
+$border-light: rgba(255, 255, 255, 0.22);
+$white: #fff;
+$muted: #69675f; // body copy on light surfaces
+$muted-light: rgba(255, 255, 255, 0.72); // body copy on dark surfaces
+
+$max-width: 1440px;
+$gutter: clamp(20px, 5vw, 72px);
+$section-space: clamp(80px, 9vw, 136px);
+$section-space-tight: clamp(64px, 7vw, 104px);
+$ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+$header-height: 80px;
+$header-height-mobile: 68px;
+
+// The only breakpoints on the site (max-width, desktop first).
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1200px,
+);
+
+@mixin down($name) {
+  @media (max-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin inner {
+  width: 100%;
+  max-width: $max-width;
+  margin-inline: auto;
+  padding-inline: $gutter;
+}
+
+// Serif headings. Line-height stays >= 1.1 so stacked Vietnamese
+// diacritics never clip.
+@mixin display {
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 5.6vw, 88px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+@mixin heading {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4.2vw, 60px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+@mixin eyebrow {
+  display: inline-block;
+  color: $accent-text;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}

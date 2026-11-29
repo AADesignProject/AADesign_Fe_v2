@@ -1,0 +1,59 @@
+@use '../../styles/tokens' as *;
+
+.cta {
+  padding-block: $section-space;
+  background: $primary-dark;
+  color: $white;
+}
+
+.inner {
+  @include inner;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: end;
+  gap: 40px clamp(32px, 6vw, 96px);
+
+  @include down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.text {
+  display: grid;
+  gap: 20px;
+
+  h2 {
+    @include heading;
+  }
+
+  p {
+    max-width: 56ch;
+    color: $muted-light;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+}
+
+.eyebrow {
+  @include eyebrow;
+  color: $accent-light;
+}
+
+.actions {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.phone {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  transition: color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $accent-light;
+  }
+}

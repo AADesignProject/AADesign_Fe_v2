@@ -1,0 +1,35 @@
+@use '../../styles/tokens' as *;
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 32px);
+
+  @include down(md) {
+    grid-template-columns: 1fr;
+  }
+
+  li {
+    padding-top: 22px;
+    border-top: 1px solid $border;
+  }
+
+  strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(52px, 7vw, 104px);
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  span {
+    display: block;
+    max-width: 26ch;
+    margin-top: 14px;
+    color: $muted;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}

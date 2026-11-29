@@ -1,0 +1,42 @@
+@use '../../styles/tokens' as *;
+
+.stack {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 2500;
+  display: grid;
+  gap: 10px;
+}
+
+// Brand colours instead of Zalo blue / bright green, and no endless pulse.
+.action {
+  display: inline-flex;
+  width: 52px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(23, 23, 20, 0.22);
+  color: $white;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+  }
+}
+
+.zalo {
+  background: $primary-dark;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.phone {
+  background: $accent-text;
+  font-size: 18px;
+}

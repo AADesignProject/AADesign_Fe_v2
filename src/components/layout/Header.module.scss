@@ -1,0 +1,302 @@
+@use '../../styles/tokens' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2600;
+  width: 100%;
+  border-bottom: 1px solid $border;
+  background: rgba(252, 249, 243, 0.96);
+  color: $ink;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 0.8, 0.2, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+
+  // Scrolling down hides the bar; scrolling up (or keyboard focus) brings it back.
+  &.hidden {
+    transform: translateY(-100%);
+  }
+
+  &:focus-within {
+    transform: none;
+  }
+
+  // Home page, before scrolling: transparent over the hero photo.
+  &.overlay {
+    border-bottom-color: transparent;
+    background: transparent;
+    color: $white;
+
+    .cta {
+      border-color: rgba(255, 255, 255, 0.6);
+      color: $white;
+
+      &:hover,
+      &:focus-visible {
+        background: $white;
+        color: $ink;
+      }
+    }
+  }
+}
+
+.bar {
+  @include inner;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  min-height: $header-height;
+
+  @include down(lg) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    min-height: $header-height-mobile;
+  }
+}
+
+.logo {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-self: start;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.2vw, 30px);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.6vw, 44px);
+
+  @include down(lg) {
+    display: none;
+  }
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.78;
+  transition: opacity 0.2s ease;
+
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: 8px;
+    left: 0;
+    height: 1px;
+    background: $accent;
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover,
+  &.active {
+    opacity: 1;
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 16px;
+}
+
+.phone {
+  display: none;
+  min-height: 44px;
+  align-items: center;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+
+  @media (min-width: 1280px) {
+    display: inline-flex;
+  }
+}
+
+.language {
+  display: flex;
+
+  @include down(lg) {
+    display: none;
+  }
+}
+
+.cta {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 20px;
+  border: 1px solid rgba(23, 23, 20, 0.35);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $primary-dark;
+    background: $primary-dark;
+    color: $white;
+  }
+
+  @include down(sm) {
+    display: none;
+  }
+}
+
+.menuButton {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-right: -6px;
+
+  @include down(lg) {
+    display: inline-flex;
+  }
+}
+
+// Full-screen menu (phones and tablets). Rendered outside <header>.
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 2700;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 $gutter;
+  background: $ink;
+  color: $white;
+  animation: menuFade 0.25s ease both;
+}
+
+@keyframes menuFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes menuRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.menuTop {
+  display: flex;
+  min-height: $header-height-mobile;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menuLogo {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.menuClose {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-right: -6px;
+}
+
+.menuNav {
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(12px, 5vh, 40px);
+}
+
+.menuLink {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 10vw, 56px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  transition: color 0.2s ease;
+  animation: menuRise 0.45s $ease-out both;
+  animation-delay: calc(0.12s + var(--i) * 0.06s);
+
+  &:hover,
+  &.active {
+    color: $accent-light;
+  }
+}
+
+.menuFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: auto;
+  padding: 28px 0 max(28px, env(safe-area-inset-bottom));
+}
+
+.menuCta {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 0 26px;
+  background: $surface;
+  color: $ink;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.menuContact {
+  display: flex;
+  flex-direction: column;
+
+  a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+  }
+
+  p {
+    padding-top: 6px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+  }
+}

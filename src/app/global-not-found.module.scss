@@ -1,0 +1,74 @@
+@use '../styles/tokens' as *;
+
+.notFound {
+  @include inner;
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  min-height: 70vh;
+  align-content: center;
+  padding-top: 64px;
+  padding-bottom: 96px;
+
+  h1 {
+    @include display;
+  }
+
+  p {
+    max-width: 52ch;
+    color: $muted;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+}
+
+.code {
+  @include eyebrow;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 12px;
+}
+
+.primary {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 0 28px;
+  background: $primary-dark;
+  color: $white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+
+.logo {
+  margin-bottom: 24px;
+  font-family: var(--font-heading);
+  font-size: 28px;
+}
+
+.english {
+  display: grid;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid $border;
+
+  h2 {
+    font-size: 28px;
+  }
+}

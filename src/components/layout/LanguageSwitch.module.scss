@@ -1,0 +1,47 @@
+@use '../../styles/tokens' as *;
+
+// Plain text switch: inherits the colour of whatever it sits on.
+.switch {
+  display: flex;
+  align-items: center;
+
+  span {
+    opacity: 0.4;
+  }
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+
+  &::after {
+    position: absolute;
+    right: 6px;
+    bottom: 9px;
+    left: 6px;
+    height: 1px;
+    background: $accent;
+    content: '';
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover,
+  &.active {
+    opacity: 1;
+  }
+
+  &.active::after {
+    transform: scaleX(1);
+  }
+}

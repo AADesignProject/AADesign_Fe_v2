@@ -1,0 +1,48 @@
+import Image from 'next/image';
+import Link from 'next/link';
+
+import { resolveImageUrl } from '@/lib/images';
+import type { Project } from '@/lib/projects';
+
+import styles from './ProjectCard.module.scss';
+
+type Props = {
+  project: Project;
+  href: string;
+  typeLabel: string;
+  alt: string;
+  sizes?: string;
+  preload?: boolean;
+};
+
+// Photo with name, place and scope underneath, always visible (touch,
+// keyboard and hover alike). No hooks: usable from server and client code.
+const ProjectCard = ({
+  project,
+  href,
+  typeLabel,
+  alt,
+  sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw',
+  preload,
+}: Props) => (
+  <Link href={href} className={styles.card}>
+    <span className={styles.frame}>
+      <Image
+        src={resolveImageUrl(project.thumbnail)}
+        alt={alt}
+        fill
+        sizes={sizes}
+        preload={preload}
+      />
+    </span>
+    <span className={styles.caption}>
+      <span className={styles.name}>{project.name}</span>
+      <span className={styles.meta}>
+        <span>{project.address}</span>
+        <span>{typeLabel}</span>
+      </span>
+    </span>
+  </Link>
+);
+
+export default ProjectCard;
