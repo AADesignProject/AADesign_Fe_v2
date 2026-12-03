@@ -1,0 +1,51 @@
+@use '../../styles/tokens' as *;
+
+.process {
+  padding-block: $section-space;
+  background: $ink;
+  color: $white;
+}
+
+.inner {
+  @include inner;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 36px);
+
+  @include down(xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include down(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.step {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid $border-light;
+
+  h3 {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+
+  p {
+    color: $muted-light;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+.number {
+  color: $accent-light;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}

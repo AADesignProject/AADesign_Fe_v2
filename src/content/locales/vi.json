@@ -1,0 +1,410 @@
+{
+  "aria": {
+    "close": "Đóng",
+    "mainNavigation": "Điều hướng chính",
+    "mobileMenu": "Menu điều hướng",
+    "nextImage": "Ảnh sau",
+    "openMenu": "Mở menu",
+    "previousImage": "Ảnh trước",
+    "skipToContent": "Bỏ qua đến nội dung chính",
+    "breadcrumb": "Đường dẫn"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "profile": "Giới thiệu",
+    "construction": "Dự án",
+    "services": "Dịch vụ",
+    "contact": "Liên hệ",
+    "cta": "Nhận tư vấn",
+    "hours": "Giờ làm việc"
+  },
+  "language": {
+    "switchTo": "Chuyển sang {{label}}"
+  },
+  "common": {
+    "call": "Gọi {{phone}}",
+    "email": "Email",
+    "phone": "Điện thoại",
+    "zalo": "Nhắn Zalo",
+    "office": "Văn phòng"
+  },
+  "stats": {
+    "years": "20",
+    "items": [
+      {
+        "value": "{{years}}",
+        "label": "Gần hai thập kỷ làm nghề kiến trúc và nội thất"
+      },
+      {
+        "value": "{{projects}}",
+        "label": "Công trình tiêu biểu, trải dài từ Bắc vào Nam"
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Bắt đầu dự án",
+    "title": "Kể cho AA nghe về không gian của bạn",
+    "description": "Cho chúng tôi biết loại công trình, địa điểm và thời gian bạn mong muốn. Kiến trúc sư sẽ trao đổi trực tiếp qua điện thoại hoặc Zalo.",
+    "similarTitle": "Bạn có một không gian tương tự?",
+    "similarDescription": "Gửi cho AA hiện trạng và nhu cầu của bạn, chúng tôi sẽ tư vấn hướng thiết kế và phạm vi phù hợp."
+  },
+  "process": {
+    "eyebrow": "Quy trình",
+    "title": "Từ tư vấn đến bàn giao",
+    "illustration": "Hình minh họa: mặt bằng một ngôi nhà được dựng dần qua từng bước",
+    "items": [
+      {
+        "title": "Tư vấn",
+        "description": "Trao đổi loại công trình, địa điểm, hiện trạng, kỳ vọng và hướng đầu tư."
+      },
+      {
+        "title": "Khảo sát và brief",
+        "description": "Xem mặt bằng, nhu cầu sống, giới hạn kỹ thuật và ưu tiên trước khi lên concept."
+      },
+      {
+        "title": "Concept và 3D",
+        "description": "Phát triển bố cục, không khí không gian, phối cảnh 3D và các quyết định chính."
+      },
+      {
+        "title": "Vật liệu và kỹ thuật",
+        "description": "Kết hợp vật liệu, nội thất, ánh sáng, chi tiết thành bộ hồ sơ đủ rõ để thi công."
+      },
+      {
+        "title": "Thi công và bàn giao",
+        "description": "Giám sát thực hiện để kết quả cuối bám sát định hướng thiết kế đã duyệt."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Hỏi đáp",
+    "title": "Câu hỏi trước khi bắt đầu dự án",
+    "lead": "Những điều khách hàng hay hỏi nhất về thời gian, chi phí và thi công. Bấm để xem câu trả lời.",
+    "open": "Xem tất cả câu hỏi",
+    "close": "Đóng",
+    "askLead": "Chưa thấy câu trả lời bạn cần?",
+    "ask": "Hỏi trợ lý AA Design",
+    "items": [
+      {
+        "question": "Thiết kế mất bao lâu?",
+        "answer": "Tuỳ quy mô. Concept cho một căn hộ thường nhanh hơn, còn biệt thự và dự án trọn gói cần thêm thời gian cho mặt bằng, phối cảnh 3D, vật liệu và hồ sơ kỹ thuật. Sau buổi khảo sát, AA Design gửi bạn tiến độ cụ thể theo từng giai đoạn."
+      },
+      {
+        "question": "Chi phí thiết kế tính thế nào?",
+        "answer": "Chi phí phụ thuộc loại công trình, diện tích, mức độ chi tiết và việc bạn cần concept hay bộ hồ sơ kỹ thuật đầy đủ để thi công. AA Design báo giá sau khi nắm rõ phạm vi, trước khi bắt đầu thiết kế."
+      },
+      {
+        "question": "Có thi công theo bản thiết kế sẵn không?",
+        "answer": "Có. AA Design có thể xem hồ sơ thiết kế sẵn có, đề xuất phương án thi công, kiểm soát vật liệu hoặc tinh chỉnh chi tiết cho phù hợp thực tế."
+      },
+      {
+        "question": "Có nhận cải tạo không?",
+        "answer": "Có. Cải tạo phù hợp khi không gian hiện tại vướng công năng, vật liệu đã cũ hoặc cần một định hướng thẩm mỹ rõ ràng hơn."
+      },
+      {
+        "question": "Có bảo hành không?",
+        "answer": "Có. Thời hạn và phạm vi bảo hành phụ thuộc từng hạng mục thi công và vật liệu, được ghi rõ trong hợp đồng và biên bản bàn giao."
+      }
+    ]
+  },
+  "home": {
+    "hero": {
+      "imageAlt": "Công trình nội thất nổi bật của AA Design",
+      "metaProject": "Công trình nổi bật",
+      "primaryCta": "Nhận tư vấn",
+      "secondaryCta": "Xem dự án",
+      "titleLines": [
+        "Thiết kế và thi công",
+        "nội thất theo đúng",
+        "cách gia chủ sống"
+      ]
+    },
+    "intro": {
+      "title": "Không gian sang trọng, đúng cách bạn sống và thi công đúng như bản vẽ.",
+      "description": "AA Design đi cùng bạn từ phối cảnh 3D đến thi công ngoài thực tế, với một đầu mối duy nhất chịu trách nhiệm cho cả thiết kế lẫn hiện trường."
+    },
+    "featured": {
+      "eyebrow": "Dự án",
+      "title": "Những không gian đã hoàn thiện",
+      "scopeLabel": "Hạng mục: {{type}}",
+      "viewAll": "Xem tất cả dự án"
+    },
+    "services": {
+      "eyebrow": "Dịch vụ",
+      "title": "Một đội ngũ, từ bản vẽ đến công trình",
+      "more": "Tìm hiểu dịch vụ",
+      "detail": "Xem chi tiết"
+    },
+    "founder": {
+      "eyebrow": "Người sáng lập",
+      "title": "Thiết kế có chiều sâu, không chỉ là trang trí",
+      "description": "Kiến trúc sư La Thiên Phi, người sáng lập AA Design, mang gần hai thập kỷ kinh nghiệm kiến trúc và nội thất vào các dự án nhà ở, văn phòng và thương mại.",
+      "quote": "Mỗi công trình cần một điểm cân bằng riêng: cách sống của gia chủ, công năng của không gian và kỷ luật để thi công đúng.",
+      "name": "La Thiên Phi",
+      "role": "Kiến trúc sư, người sáng lập",
+      "more": "Về AA Design",
+      "imageAlt": "Cửa vòm gỗ và tủ trưng bày trong không gian do AA Design thiết kế"
+    },
+    "testimonials": {
+      "eyebrow": "Khách hàng",
+      "title": "Gia chủ nói về AA Design",
+      "prev": "Câu trước",
+      "next": "Câu tiếp theo"
+    }
+  },
+  "services": {
+    "hero": {
+      "eyebrow": "Dịch vụ",
+      "title": "Thiết kế kiến trúc, nội thất và thi công trọn gói",
+      "lead": "AA Design nhận dự án ở từng giai đoạn hoặc trọn gói từ ý tưởng đến bàn giao, cho biệt thự, căn hộ cao cấp, văn phòng, nhà hàng, khách sạn và khu nghỉ dưỡng."
+    },
+    "scopeTitle": "Công việc bao gồm",
+    "deliverablesTitle": "Bạn nhận được",
+    "examplesTitle": "Dự án tiêu biểu",
+    "typesTitle": "Các loại công trình đã thực hiện",
+    "types": [
+      "Biệt thự",
+      "Căn hộ cao cấp",
+      "Văn phòng",
+      "Nhà hàng, khách sạn, khu nghỉ dưỡng",
+      "Trường học",
+      "Nhà phố và nhà cổ"
+    ],
+    "items": [
+      {
+        "id": "interior",
+        "title": "Thiết kế nội thất",
+        "summary": "Bố cục, vật liệu, ánh sáng và đồ nội thất được phối hợp từ phối cảnh 3D để không gian hoàn thiện đúng tinh thần thiết kế.",
+        "scope": [
+          "Khảo sát hiện trạng và nhu cầu sử dụng",
+          "Mặt bằng bố trí công năng",
+          "Concept và phối cảnh 3D từng không gian",
+          "Chọn vật liệu, màu sắc, ánh sáng và đồ rời"
+        ],
+        "deliverables": [
+          "Bộ phối cảnh 3D đã duyệt",
+          "Hồ sơ kỹ thuật nội thất để thi công",
+          "Bảng vật liệu và thiết bị"
+        ]
+      },
+      {
+        "id": "architecture",
+        "title": "Thiết kế kiến trúc",
+        "summary": "Ý tưởng kiến trúc cho biệt thự, văn phòng, nhà hàng, khách sạn và khu nghỉ dưỡng, với định hướng thiết kế có thể thi công được.",
+        "scope": [
+          "Phân tích khu đất, hướng và quy hoạch",
+          "Phương án mặt bằng và hình khối",
+          "Thiết kế mặt tiền và cảnh quan",
+          "Phối hợp kết cấu và hệ thống kỹ thuật"
+        ],
+        "deliverables": [
+          "Phương án kiến trúc và phối cảnh",
+          "Hồ sơ thiết kế kiến trúc",
+          "Hồ sơ phục vụ xin phép xây dựng (khi cần)"
+        ]
+      },
+      {
+        "id": "all",
+        "title": "Thi công trọn gói",
+        "summary": "Một đầu mối từ thiết kế đến hiện trường: đội ngũ xử lý chi tiết thi công và bàn giao đúng định hướng thiết kế đã duyệt.",
+        "scope": [
+          "Lập dự toán và tiến độ thi công",
+          "Sản xuất và lắp đặt đồ gỗ nội thất",
+          "Giám sát chất lượng và vật liệu tại công trình",
+          "Nghiệm thu và bàn giao"
+        ],
+        "deliverables": [
+          "Công trình hoàn thiện theo thiết kế",
+          "Biên bản nghiệm thu, bàn giao",
+          "Chế độ bảo hành theo hợp đồng"
+        ]
+      }
+    ]
+  },
+  "profile": {
+    "hero": {
+      "eyebrow": "Giới thiệu",
+      "title": "Gần hai thập kỷ tạo nên những không gian đáng sống",
+      "lead": "AA Design do kiến trúc sư La Thiên Phi sáng lập, đồng hành cùng gia chủ từ ý tưởng thiết kế đến ngày bàn giao công trình.",
+      "founder": "Người sáng lập",
+      "name": "La Thiên Phi",
+      "role": "Kiến trúc sư & Nhà thiết kế nội thất",
+      "imageAlt": "Cửa vòm gỗ và tủ trưng bày trong không gian nội thất do AA Design thiết kế"
+    },
+    "story": {
+      "eyebrow": "Câu chuyện",
+      "title": "Thiết kế không chỉ là sắp đặt nội thất",
+      "lead": "Mỗi công trình là một câu chuyện riêng, và thiết kế là nghệ thuật kiến tạo không gian sống và làm việc lý tưởng.",
+      "paragraphs": [
+        "Với gần 20 năm kinh nghiệm trong lĩnh vực thiết kế kiến trúc - nội thất, chúng tôi đã có cơ hội thực hiện nhiều dự án đa dạng, từ chung cư, biệt thự, văn phòng đến các không gian thương mại.",
+        "Tôi luôn tâm niệm một không gian tốt phải đẹp khi nhìn, thuận tiện khi dùng và đủ chỉn chu để thi công đúng như bản vẽ."
+      ],
+      "imageAlt": "Mặt tiền biệt thự tân cổ điển với ban công và đèn tường"
+    },
+    "philosophy": {
+      "eyebrow": "Triết lý thiết kế",
+      "title": "Ba nguyên tắc cho mọi công trình",
+      "items": [
+        {
+          "title": "Tính ứng dụng",
+          "description": "Thiết kế không chỉ đẹp mắt mà còn mang lại sự tiện nghi, thoải mái và tối ưu công năng sử dụng."
+        },
+        {
+          "title": "Sự hài hòa",
+          "description": "Cân bằng công năng, thẩm mỹ và cảm xúc của người dùng không gian."
+        },
+        {
+          "title": "Chi tiết",
+          "description": "Chú trọng đến từng chi tiết, từ cách bố trí không gian, lựa chọn vật liệu, ánh sáng đến màu sắc."
+        }
+      ]
+    },
+    "servicesLink": "Xem các dịch vụ của AA Design"
+  },
+  "contact": {
+    "eyebrow": "Liên hệ",
+    "title": "Bắt đầu cuộc trao đổi về không gian của bạn",
+    "description": "Trao đổi trực tiếp với AA Design để bắt đầu định hướng không gian, phạm vi thiết kế và lịch tư vấn phù hợp.",
+    "reachTitle": "Thông tin liên hệ",
+    "personName": "KTS. La Thiên Phi",
+    "zalo": "Zalo",
+    "officeAddress": "Phú Thượng, Tây Hồ, Hà Nội",
+    "officeAddressDetail": "Toà nhà Lạc Hồng Westlake",
+    "hours": "10h - 17h",
+    "openInMaps": "Mở trong Google Maps",
+    "mapTitle": "Bản đồ văn phòng AA Design",
+    "photoAlt": "Phòng khách do AA Design thiết kế"
+  },
+  "construction": {
+    "eyebrow": "Dự án",
+    "title": "Dự án thiết kế nội thất và kiến trúc",
+    "description": "Các công trình tiêu biểu của AA Design, từ biệt thự, căn hộ đến khu nghỉ dưỡng, trường học, văn phòng và không gian thờ tự, trên khắp Việt Nam.",
+    "count": "{{count}} dự án",
+    "empty": "Không có dự án phù hợp",
+    "viewProject": "Xem dự án {{name}}",
+    "view": "Xem dự án",
+    "filters": {
+      "label": "Lọc dự án",
+      "scope": "Hạng mục",
+      "location": "Khu vực",
+      "all": "Tất cả",
+      "reset": "Xoá lọc"
+    },
+    "detail": {
+      "back": "Tất cả dự án",
+      "facts": {
+        "type": "Hạng mục",
+        "location": "Địa điểm",
+        "area": "Diện tích",
+        "year": "Năm thực hiện",
+        "style": "Phong cách",
+        "materials": "Vật liệu chính"
+      },
+      "highlightsTitle": "Điểm nhấn thiết kế",
+      "overviewLabel": "Tổng quan",
+      "overviewTitle": "Về công trình",
+      "galleryTitle": "Hình ảnh công trình",
+      "openImage": "Xem ảnh {{index}} toàn màn hình",
+      "imageCount": "{{count}} hình ảnh",
+      "relatedTitle": "Dự án cùng hạng mục",
+      "next": "Dự án tiếp theo",
+      "previous": "Dự án trước",
+      "seoDescription": "{{name}} ({{address}}): {{phrase}} bởi AA Design.",
+      "seoPhotos": "Xem {{count}} hình ảnh công trình.",
+      "seoFillers": [
+        "Xem chi tiết tại đây.",
+        "Tham khảo thêm ý tưởng thiết kế.",
+        "AA Design chú trọng công năng và thẩm mỹ.",
+        "AA Design thiết kế kiến trúc, nội thất và thi công trọn gói."
+      ],
+      "seoCta": "Liên hệ AA Design để được tư vấn.",
+      "seoTitle": "{{name}} – {{phrase}}, {{city}}",
+      "imageAlt": "{{space}}, {{name}} – {{phrase}} AA Design",
+      "imageAltGeneric": "{{name}} – hình {{index}}, {{phrase}} AA Design"
+    }
+  },
+  "project": {
+    "types": {
+      "all": "Trọn gói",
+      "architecture": "Kiến trúc",
+      "interior": "Nội thất"
+    },
+    "seoPhrase": {
+      "interior": "Thiết kế & thi công nội thất",
+      "architecture": "Thiết kế kiến trúc",
+      "all": "Thiết kế kiến trúc & nội thất"
+    },
+    "spaces": {
+      "bathroom": "Nhà vệ sinh",
+      "dressing": "Phòng thay đồ",
+      "worship": "Phòng thờ",
+      "gym": "Phòng gym",
+      "director": "Phòng giám đốc",
+      "reading": "Phòng đọc",
+      "facade": "Mặt tiền",
+      "restaurant": "Nhà hàng",
+      "cafe": "Quán cà phê",
+      "lobby": "Sảnh",
+      "living": "Phòng khách",
+      "kitchen": "Khu bếp",
+      "dining": "Phòng ăn",
+      "bedroom": "Phòng ngủ",
+      "stairs": "Cầu thang",
+      "family": "Phòng sinh hoạt chung",
+      "garden": "Vườn"
+    }
+  },
+  "footer": {
+    "description": "Thiết kế kiến trúc, nội thất và thi công trọn gói cho những không gian cần bản sắc, công năng và độ hoàn thiện cao.",
+    "navigationLabel": "Điều hướng chân trang",
+    "titleNavigation": "Khám phá",
+    "titleContact": "Liên hệ",
+    "location": "Lạc Hồng Westlake, Tây Hồ, Hà Nội",
+    "copyright": "AA Design © {{year}}. Bảo lưu mọi quyền."
+  },
+  "floatingContact": {
+    "label": "Liên hệ nhanh",
+    "open": "Mở liên hệ nhanh",
+    "close": "Đóng",
+    "hint": "Cần tư vấn? Hỏi AA Design ngay",
+    "call": "Gọi {{phone}}",
+    "zalo": "Nhắn Zalo"
+  },
+  "chat": {
+    "open": "Hỏi trợ lý AA Design",
+    "close": "Đóng khung chat",
+    "title": "Trợ lý AA Design",
+    "subtitle": "Trả lời tự động bằng AI",
+    "greeting": "Xin chào! Mình là trợ lý của AA Design. Bạn muốn hỏi về dịch vụ, quy trình hay các công trình đã làm?",
+    "suggestions": [
+      "AA Design nhận những loại công trình nào?",
+      "Quy trình thiết kế gồm những bước nào?",
+      "Cho tôi xem vài biệt thự đã thiết kế"
+    ],
+    "placeholder": "Nhập câu hỏi của bạn…",
+    "send": "Gửi",
+    "thinking": "Đang trả lời…",
+    "error": "Trợ lý đang bận, bạn thử lại sau hoặc nhắn Zalo cho kiến trúc sư nhé.",
+    "rateLimited": "Bạn đã hỏi khá nhiều, vui lòng thử lại sau ít phút hoặc nhắn Zalo cho kiến trúc sư.",
+    "disclaimer": "Trợ lý AI có thể nhầm. Hãy xác nhận với kiến trúc sư qua Zalo hoặc điện thoại."
+  },
+  "seo": {
+    "title_homepage": "Thiết kế & thi công nội thất cao cấp",
+    "description_homepage": "AA DESIGN - Thiết kế & thi công nội thất chuyên nghiệp, kiến tạo không gian sống tinh tế, tối ưu công năng và thẩm mỹ. Liên hệ AA Design để được tư vấn.",
+    "title_profile": "La Thiên Phi - Kiến trúc sư & Nhà thiết kế nội thất",
+    "description_profile": "Gần 20 năm kinh nghiệm thiết kế kiến trúc - nội thất, La Thiên Phi đã thực hiện nhiều dự án từ chung cư, biệt thự đến văn phòng. Liên hệ để được tư vấn.",
+    "title_construction": "Dự án thiết kế nội thất & kiến trúc",
+    "description_construction": "Khám phá các công trình kiến trúc, nội thất và thi công trọn gói của AA Design: biệt thự, căn hộ, văn phòng, nhà hàng. Liên hệ AA Design để được tư vấn.",
+    "title_services": "Dịch vụ thiết kế nội thất, kiến trúc & thi công trọn gói",
+    "description_services": "AA Design thiết kế nội thất, thiết kế kiến trúc và thi công trọn gói cho biệt thự, căn hộ, văn phòng, khách sạn. Xem phạm vi công việc và dự án tiêu biểu.",
+    "title_contact": "Liên hệ tư vấn thiết kế nội thất",
+    "description_contact": "Liên hệ AA Design để được tư vấn thiết kế kiến trúc, nội thất và thi công trọn gói cho biệt thự, căn hộ, văn phòng, nhà hàng và khách sạn của bạn."
+  },
+  "seasons": {
+    "tet": {
+      "greeting": "Chúc mừng năm mới · Xuân Đinh Mùi 2027",
+      "ctaEyebrow": "Xuân Đinh Mùi 2027",
+      "ctaTitle": "Khởi công đầu xuân, đón nhà mới như ý",
+      "ctaDescription": "Trao đổi ý tưởng ngay trong những ngày đầu năm để có phương án sẵn sàng khi khởi công. Kiến trúc sư sẽ trao đổi trực tiếp qua điện thoại hoặc Zalo."
+    }
+  }
+}

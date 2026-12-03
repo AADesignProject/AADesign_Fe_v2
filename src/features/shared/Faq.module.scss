@@ -1,0 +1,357 @@
+@use '../../styles/tokens' as *;
+
+// The iOS sheet curve: fast start, long soft landing.
+$ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
+.faq {
+  padding-block: $section-space-tight;
+}
+
+.inner {
+  @include inner;
+  text-align: center;
+}
+
+.eyebrow {
+  @include eyebrow;
+  margin-bottom: 18px;
+}
+
+.title {
+  @include heading;
+  font-size: clamp(30px, 3.4vw, 48px);
+}
+
+.lead {
+  max-width: 46ch;
+  margin: 18px auto 0;
+  color: $muted;
+  line-height: 1.7;
+}
+
+// Main entry point: dark pill with a softly pulsing "?" badge.
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  margin-top: 32px;
+  padding: 8px 10px 8px 8px;
+  border-radius: 999px;
+  background: $ink;
+  color: $white;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform 0.3s $ease-out,
+    box-shadow 0.3s $ease-out;
+
+  &:hover {
+    box-shadow: 0 14px 32px rgba(23, 23, 20, 0.22);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.badge {
+  position: relative;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: $accent;
+  color: $ink;
+  font-size: 18px;
+  place-items: center;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid $accent;
+    border-radius: inherit;
+    animation: ping 2.6s $ease-out infinite;
+    content: '';
+  }
+}
+
+.count {
+  display: grid;
+  min-width: 32px;
+  height: 32px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 14px;
+  place-items: center;
+}
+
+@keyframes ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+// --- Bottom sheet ---------------------------------------------------------
+
+:global(html):has(.sheet[open]) {
+  overflow: hidden;
+}
+
+// Closing (this state's transition) is quicker than opening ([open]).
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: min(100%, 760px);
+  max-width: none;
+  max-height: min(90dvh, 880px);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 28px 28px 0 0;
+  background: $surface;
+  box-shadow: 0 -20px 80px rgba(23, 23, 20, 0.2);
+  color: $ink;
+  overflow: hidden;
+  transform: translateY(100%);
+  transition:
+    transform 0.32s cubic-bezier(0.4, 0, 1, 1),
+    overlay 0.32s allow-discrete,
+    display 0.32s allow-discrete;
+  interpolate-size: allow-keywords;
+
+  &[open] {
+    transform: translateY(0);
+    transition-duration: 0.55s;
+    transition-timing-function: $ease-sheet;
+  }
+
+  @starting-style {
+    &[open] {
+      transform: translateY(100%);
+    }
+  }
+
+  &::backdrop {
+    background: rgba(23, 23, 20, 0);
+    backdrop-filter: blur(0);
+    transition:
+      background 0.32s,
+      backdrop-filter 0.32s,
+      overlay 0.32s allow-discrete,
+      display 0.32s allow-discrete;
+  }
+
+  &[open]::backdrop {
+    background: rgba(23, 23, 20, 0.45);
+    backdrop-filter: blur(6px);
+  }
+
+  @starting-style {
+    &[open]::backdrop {
+      background: rgba(23, 23, 20, 0);
+      backdrop-filter: blur(0);
+    }
+  }
+}
+
+.panel {
+  max-height: inherit;
+  padding: 0 clamp(20px, 4vw, 44px) calc(28px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 0 18px;
+  background: $surface;
+  cursor: grab;
+  touch-action: none; // the header is the drag handle
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.grabber {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: $border;
+  transform: translateX(-50%);
+}
+
+.sheetTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.close {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: $surface-muted;
+  cursor: pointer;
+  place-items: center;
+  transition: transform 0.2s $ease-out;
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+.list {
+  border-top: 1px solid $border;
+
+  details {
+    border-bottom: 1px solid $border;
+
+    // Smooth open/close where supported; elsewhere it opens instantly.
+    &::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition:
+        block-size 0.45s $ease-sheet,
+        content-visibility 0.45s allow-discrete;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  summary {
+    position: relative;
+    display: block;
+    min-height: 44px;
+    padding: 22px 48px 22px 0;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: clamp(18px, 1.7vw, 21px);
+    line-height: 1.35;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    // Plus that turns into a minus when open.
+    &::before,
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      width: 16px;
+      height: 1.5px;
+      background: currentColor;
+      content: '';
+      transition: transform 0.35s $ease-sheet;
+    }
+
+    &::after {
+      transform: rotate(90deg);
+    }
+  }
+
+  details[open] summary::after {
+    transform: rotate(0);
+  }
+
+  p {
+    max-width: 62ch;
+    padding-bottom: 24px;
+    color: $muted;
+    line-height: 1.75;
+  }
+
+  details[open] p {
+    animation: fade 0.45s $ease-out both;
+  }
+}
+
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 20px 20px 20px 24px;
+  border-radius: 20px;
+  background: $surface-warm;
+
+  p {
+    font-family: var(--font-heading);
+    font-size: 19px;
+  }
+
+  button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: $ink;
+    color: $white;
+    font-weight: 500;
+    cursor: pointer;
+  }
+}
+
+// Rows rise in one after another as the sheet lands.
+.sheet[open] :is(details, .ask) {
+  animation: rise 0.6s $ease-sheet both;
+  animation-delay: calc(140ms + var(--i, 0) * 55ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet::backdrop,
+  .list details::details-content {
+    transition: none;
+  }
+
+  .badge::after,
+  .sheet[open] :is(details, .ask),
+  .list details[open] p {
+    animation: none;
+  }
+}

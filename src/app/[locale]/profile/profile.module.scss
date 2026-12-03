@@ -1,0 +1,161 @@
+@use '../../../styles/tokens' as *;
+
+.inner {
+  @include inner;
+}
+
+// ---------------------------------------------------------------- hero
+
+.hero {
+  @include inner;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 48px clamp(40px, 6vw, 96px);
+  padding-top: calc(var(--header-height) + clamp(40px, 6vw, 88px));
+  padding-bottom: $section-space-tight;
+
+  @include down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// SectionHead's bottom margin spaces the title from the signature.
+.heroText {
+  display: grid;
+  justify-items: start;
+}
+
+.signature {
+  display: grid;
+  gap: 4px;
+  padding-left: 20px;
+  border-left: 2px solid $accent;
+
+  span {
+    @include eyebrow;
+  }
+
+  strong {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 400;
+  }
+
+  .role {
+    color: $muted;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}
+
+// Portrait arch cut from a wide photo.
+.heroMedia {
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px 0 0;
+  background: $surface-muted;
+
+  // Keep the photo's arched door inside the arch frame.
+  img {
+    object-position: 75% center;
+  }
+
+  @include down(lg) {
+    max-width: 520px;
+  }
+}
+
+// ------------------------------------------------------- stats / story
+
+// No top padding: the numbers belong to the hero above them.
+.stats {
+  padding-bottom: $section-space-tight;
+}
+
+.story {
+  padding-block: $section-space;
+  background: $surface-warm;
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 0 clamp(40px, 6vw, 96px);
+
+  @include down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.storyBody {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+
+  p {
+    max-width: 62ch;
+    color: $muted;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+}
+
+.storyBody .storyLead {
+  color: $ink;
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.5;
+}
+
+.storyMedia {
+  margin-top: clamp(40px, 6vw, 80px);
+  aspect-ratio: 21 / 9;
+  background: $surface-muted;
+
+  @include down(md) {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+// ---------------------------------------------------------- philosophy
+
+.philosophy {
+  padding-block: $section-space;
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+
+  @include down(md) {
+    grid-template-columns: 1fr;
+  }
+
+  li {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid $border;
+  }
+
+  span {
+    color: $accent-text;
+    font-family: var(--font-heading);
+    font-size: 15px;
+  }
+
+  h3 {
+    font-size: clamp(24px, 2.2vw, 30px);
+    line-height: 1.2;
+  }
+
+  p {
+    max-width: 60ch;
+    color: $muted;
+    line-height: 1.75;
+  }
+}

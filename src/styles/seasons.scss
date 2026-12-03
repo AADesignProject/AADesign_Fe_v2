@@ -1,0 +1,19 @@
+// Seasonal colour themes. `data-season` is set on <html> before first paint
+// by the script in features/seasonal/seasons.ts. Each theme only overrides
+// the colour variables declared in globals.scss; contrast pairs must hold
+// (accent-text and muted >= 4.5:1 on surface and surface-warm).
+
+// Tết: lacquer red and gold on warm paper.
+:root[data-season='tet'] {
+  --c-primary: #b3261e;
+  --c-primary-dark: #8e1a12;
+  --c-ink: #3d110d;
+  --c-accent: #c9952f;
+  --c-accent-light: #f2cf7e;
+  --c-accent-text: #a3241a;
+  --c-surface: #fdf6ec;
+  --c-surface-muted: #f1e1d0;
+  --c-surface-warm: #f9e8d6;
+  --c-border: rgba(140, 40, 25, 0.18);
+  --c-muted: #6b564c;
+}

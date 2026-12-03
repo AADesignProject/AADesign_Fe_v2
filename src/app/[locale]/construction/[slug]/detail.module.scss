@@ -1,0 +1,338 @@
+@use '../../../../styles/tokens' as *;
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(86svh, 920px);
+  overflow: hidden;
+  padding: calc(var(--header-height) + 48px) $gutter clamp(36px, 5vw, 64px);
+  background: $ink;
+  color: $white;
+}
+
+.heroImage {
+  object-fit: cover;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(23, 23, 20, 0.15) 0,
+    rgba(23, 23, 20, 0.05) 40%,
+    rgba(23, 23, 20, 0.75) 100%
+  );
+}
+
+.heroContent {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: $max-width;
+  margin-inline: auto;
+
+  h1 {
+    @include display;
+    max-width: 18ch;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 17px;
+  }
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: $accent-light;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: $white;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+// ------------------------------------------------------------ overview
+
+.overview {
+  @include inner;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 48px clamp(40px, 7vw, 112px);
+  padding-block: $section-space;
+
+  @include down(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eyebrow {
+  @include eyebrow;
+}
+
+.overviewText {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+
+  h2 {
+    @include heading;
+    margin-bottom: 8px;
+  }
+
+  p {
+    max-width: 64ch;
+    color: $muted;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+}
+
+.highlights {
+  margin-top: 16px;
+
+  h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+
+  li {
+    position: relative;
+    max-width: 60ch;
+    padding: 10px 0 10px 24px;
+    border-bottom: 1px solid $border;
+    line-height: 1.6;
+
+    &::before {
+      position: absolute;
+      top: 21px;
+      left: 0;
+      width: 10px;
+      height: 1px;
+      background: $accent;
+      content: '';
+    }
+  }
+}
+
+.facts {
+  align-self: start;
+  border-top: 1px solid $border;
+
+  div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 16px;
+    padding-block: 16px;
+    border-bottom: 1px solid $border;
+  }
+
+  dt {
+    color: $muted;
+    font-size: 14px;
+  }
+
+  dd {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
+
+// ------------------------------------------------------------- gallery
+
+.gallery {
+  @include inner;
+  padding-bottom: $section-space-tight;
+}
+
+.galleryHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 28px;
+
+  h2 {
+    @include heading;
+    font-size: clamp(28px, 3vw, 44px);
+  }
+
+  span {
+    color: $muted;
+    font-size: 14px;
+  }
+}
+
+// --------------------------------------------------------------- pager
+
+.pager {
+  @include inner;
+  display: grid;
+  gap: 16px;
+  padding-bottom: $section-space-tight;
+}
+
+.prevLink {
+  justify-self: start;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 4px;
+  color: $muted;
+  font-size: 14px;
+
+  &:hover {
+    color: $ink;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+// Next project: a wide photo with its name set over a dark fade.
+.nextBanner {
+  position: relative;
+  display: flex;
+  min-height: 280px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  aspect-ratio: 21 / 8;
+  padding: clamp(24px, 4vw, 56px);
+  background: $ink;
+  color: $white;
+
+  img {
+    object-fit: cover;
+    transition: transform 1.4s $ease-out;
+  }
+
+  &::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(23, 23, 20, 0.72) 0,
+      rgba(23, 23, 20, 0.2) 70%
+    );
+    content: '';
+  }
+
+  @include down(md) {
+    aspect-ratio: 4 / 3;
+  }
+
+  @media (hover: hover) {
+    &:hover img {
+      transform: scale(1.04);
+    }
+
+    &:hover .nextArrow {
+      background: $white;
+      color: $ink;
+      transform: translateX(4px);
+    }
+  }
+}
+
+.nextText {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+
+  span {
+    @include eyebrow;
+    color: $accent-light;
+  }
+
+  strong {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4.4vw, 64px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  em {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 15px;
+    font-style: normal;
+  }
+}
+
+.nextArrow {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  font-size: 20px;
+  place-items: center;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.35s $ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nextBanner img,
+  .nextArrow {
+    transition: none;
+  }
+}
+
+// ------------------------------------------------------------- related
+
+// Always follows the pager, whose bottom padding already spaces it.
+.related {
+  @include inner;
+  padding-bottom: $section-space;
+}
+
+.relatedHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 40px;
+
+  h2 {
+    @include heading;
+    font-size: clamp(28px, 3vw, 44px);
+  }
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 3vw, 48px) clamp(16px, 2vw, 32px);
+
+  @include down(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include down(sm) {
+    grid-template-columns: 1fr;
+  }
+}

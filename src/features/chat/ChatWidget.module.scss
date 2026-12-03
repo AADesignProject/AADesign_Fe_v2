@@ -1,0 +1,204 @@
+@use '../../styles/tokens' as *;
+
+// Opens above the button column; nearly full screen on phones.
+.panel {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 64px);
+  z-index: 1;
+  display: flex;
+  width: min(380px, calc(100vw - 32px));
+  height: min(580px, calc(100dvh - 120px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid $border;
+  border-radius: 16px;
+  background: $surface;
+  box-shadow: 0 24px 60px rgba(23, 23, 20, 0.24);
+  animation: rise 0.25s $ease-out;
+
+  @include down(sm) {
+    right: 8px;
+    width: calc(100vw - 16px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 12px 14px 18px;
+  background: $primary-dark;
+  color: $white;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  color: $muted-light;
+  font-size: 12px;
+}
+
+.iconButton {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.user,
+.assistant {
+  max-width: 86%;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+
+  a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.assistant {
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  background: $surface-muted;
+  color: $ink;
+}
+
+.user {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: $primary;
+  color: $white;
+}
+
+.typing {
+  color: $muted;
+  font-style: italic;
+}
+
+.suggestions {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+
+  button {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid $border;
+    border-radius: 999px;
+    background: $surface;
+    color: $primary-dark;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $primary;
+      background: $surface-warm;
+    }
+  }
+}
+
+.form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 12px 6px;
+  border-top: 1px solid $border;
+
+  textarea {
+    flex: 1;
+    max-height: 120px;
+    padding: 11px 14px;
+    border: 1px solid $border;
+    border-radius: 12px;
+    background: $white;
+    color: $ink;
+    field-sizing: content;
+    font: inherit;
+    font-size: 16px; // under 16px iOS zooms the page on focus
+    resize: none;
+
+    &:focus-visible {
+      border-color: $primary;
+      outline: 2px solid color-mix(in srgb, $primary 25%, transparent);
+    }
+  }
+}
+
+.sendButton {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: $primary;
+  color: $white;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+}
+
+.disclaimer {
+  margin: 0;
+  padding: 0 14px 10px;
+  color: $muted;
+  font-size: 11px;
+  line-height: 1.4;
+}

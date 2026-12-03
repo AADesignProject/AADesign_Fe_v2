@@ -1,0 +1,48 @@
+@use '../../styles/tokens' as *;
+
+// A row of large figures, each with a short label, divided by hairlines.
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  border-top: 1px solid $border;
+}
+
+// <dl> needs the label (dt) before the figure (dd); column-reverse shows the
+// figure on top.
+.item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 32px clamp(20px, 3vw, 40px) 8px 0;
+
+  & + & {
+    padding-left: clamp(20px, 3vw, 40px);
+    border-left: 1px solid $border;
+  }
+
+  @include down(sm) {
+    & + & {
+      padding-left: 0;
+      border-left: 0;
+      border-top: 1px solid $border;
+    }
+  }
+
+  dt {
+    max-width: 26ch;
+    color: $muted;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  // Large text only, so the decorative accent passes contrast.
+  dd {
+    color: $accent;
+    font-family: var(--font-heading);
+    font-size: clamp(56px, 6.4vw, 104px);
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+}

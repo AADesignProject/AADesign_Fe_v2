@@ -1,0 +1,120 @@
+@use '../../styles/tokens' as *;
+
+// Column so the photo can grow to the row height when a wide card sits
+// beside it (projects grid); elsewhere it keeps its own ratio.
+.card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  flex: 1 0 auto;
+  overflow: hidden;
+  aspect-ratio: var(--card-ratio, 4 / 3);
+  background: $surface-muted;
+
+  img {
+    object-fit: cover;
+    transition: transform 1.2s $ease-out;
+  }
+
+  // Shade for the hover label; invisible until then.
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(23, 23, 20, 0) 55%,
+      rgba(23, 23, 20, 0.6) 100%
+    );
+    content: '';
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+}
+
+.cta {
+  position: absolute;
+  z-index: 1;
+  bottom: 20px;
+  left: 20px;
+  color: $white;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s $ease-out;
+
+  span {
+    display: inline-block;
+    transition: transform 0.35s $ease-out;
+  }
+}
+
+.caption {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 1.9vw, 27px);
+  line-height: 1.25;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  color: $muted;
+  font-size: 14px;
+  line-height: 1.5;
+
+  span + span::before {
+    margin-right: 16px;
+    color: $accent;
+    content: '·';
+  }
+}
+
+@media (hover: hover) {
+  .card:hover,
+  .card:focus-visible {
+    .frame img {
+      transform: scale(1.04);
+    }
+
+    .frame::after,
+    .cta {
+      opacity: 1;
+    }
+
+    .cta {
+      transform: none;
+
+      span {
+        transform: translateX(4px);
+      }
+    }
+
+    .name {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 6px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame img,
+  .cta {
+    transition: none;
+  }
+}

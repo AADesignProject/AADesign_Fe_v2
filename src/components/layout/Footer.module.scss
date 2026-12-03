@@ -1,0 +1,91 @@
+@use '../../styles/tokens' as *;
+
+.footer {
+  position: relative; // seasonal decorations stand on its top edge
+  background: $ink;
+  color: $white;
+}
+
+.inner {
+  @include inner;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+  gap: 48px clamp(32px, 5vw, 80px);
+  padding-block: clamp(64px, 7vw, 104px);
+
+  @include down(lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include down(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.brand {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+
+  @include down(lg) {
+    grid-column: 1 / -1;
+  }
+
+  p {
+    max-width: 44ch;
+    color: $muted-light;
+    line-height: 1.75;
+  }
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3vw, 40px);
+  letter-spacing: -0.02em;
+}
+
+.column {
+  font-style: normal;
+
+  h2 {
+    margin-bottom: 16px;
+    color: $accent-light;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  a,
+  span {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.5;
+  }
+
+  a {
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $white;
+    }
+  }
+}
+
+.phone {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.legal {
+  @include inner;
+  padding-block: 20px 28px;
+  border-top: 1px solid $border-light;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+}

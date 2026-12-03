@@ -1,0 +1,410 @@
+{
+  "aria": {
+    "close": "Close",
+    "mainNavigation": "Main navigation",
+    "mobileMenu": "Mobile navigation menu",
+    "nextImage": "Next image",
+    "openMenu": "Open menu",
+    "previousImage": "Previous image",
+    "skipToContent": "Skip to main content",
+    "breadcrumb": "Breadcrumb"
+  },
+  "nav": {
+    "home": "Home",
+    "profile": "About",
+    "construction": "Projects",
+    "services": "Services",
+    "contact": "Contact",
+    "cta": "Get a consultation",
+    "hours": "Working hours"
+  },
+  "language": {
+    "switchTo": "Switch to {{label}}"
+  },
+  "common": {
+    "call": "Call {{phone}}",
+    "email": "Email",
+    "phone": "Phone",
+    "zalo": "Chat on Zalo",
+    "office": "Office"
+  },
+  "stats": {
+    "years": "20",
+    "items": [
+      {
+        "value": "{{years}}",
+        "label": "Nearly two decades of architecture and interiors"
+      },
+      {
+        "value": "{{projects}}",
+        "label": "Selected projects, from the north of Vietnam to the south"
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Start a project",
+    "title": "Tell AA about your space",
+    "description": "Let us know the project type, location and timing you have in mind. An architect will talk it through with you by phone or on Zalo.",
+    "similarTitle": "Planning a similar space?",
+    "similarDescription": "Share your current site and needs, and we will suggest a design direction and the right scope."
+  },
+  "process": {
+    "eyebrow": "Process",
+    "title": "From consultation to handover",
+    "illustration": "Illustration: a house floor plan drawn up step by step",
+    "items": [
+      {
+        "title": "Consultation",
+        "description": "Discuss project type, site, current state, expectations and investment goals."
+      },
+      {
+        "title": "Survey and brief",
+        "description": "Review the site, lifestyle, technical limits and priorities before the concept."
+      },
+      {
+        "title": "Concept and 3D",
+        "description": "Develop layout, mood, 3D visualization and core design decisions for approval."
+      },
+      {
+        "title": "Materials and technical",
+        "description": "Coordinate materials, furniture, lighting and details into a buildable package."
+      },
+      {
+        "title": "Construction and handover",
+        "description": "Supervise execution so the final result follows the approved design direction."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions before starting a project",
+    "lead": "What clients ask us most about timing, cost and construction. Tap to see the answers.",
+    "open": "See all questions",
+    "close": "Close",
+    "askLead": "Didn't find what you need?",
+    "ask": "Ask the AA Design assistant",
+    "items": [
+      {
+        "question": "How long does design take?",
+        "answer": "It depends on scale. An apartment concept usually moves faster, while villas and turnkey projects need more time for layout, 3D, materials and technical drawings. After the site survey, AA Design sends you a stage-by-stage schedule."
+      },
+      {
+        "question": "How is design cost calculated?",
+        "answer": "Cost depends on project type, area, level of detail and whether you need a concept only or a full technical package for construction. AA Design quotes once the scope is clear, before design starts."
+      },
+      {
+        "question": "Can AA Design build from an existing design?",
+        "answer": "Yes. AA Design can review an existing design package, propose a construction approach, control materials or refine details to suit the site."
+      },
+      {
+        "question": "Do you take on renovations?",
+        "answer": "Yes. Renovation suits spaces with functional problems, worn-out finishes or a need for a clearer visual direction."
+      },
+      {
+        "question": "Is there a warranty?",
+        "answer": "Yes. Warranty terms depend on each construction item and material, and are written into the contract and the handover record."
+      }
+    ]
+  },
+  "home": {
+    "hero": {
+      "imageAlt": "AA Design featured interior project",
+      "metaProject": "Featured project",
+      "primaryCta": "Get a consultation",
+      "secondaryCta": "View projects",
+      "titleLines": [
+        "Interior design and",
+        "construction shaped",
+        "around how you live"
+      ]
+    },
+    "intro": {
+      "title": "Refined spaces that fit how you live and are built exactly as drawn.",
+      "description": "AA Design stays with you from 3D visualization through to on-site construction, with one team accountable for both the design and the site."
+    },
+    "featured": {
+      "eyebrow": "Projects",
+      "title": "Completed spaces",
+      "scopeLabel": "Scope: {{type}}",
+      "viewAll": "View all projects"
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "One team, from drawing to built space",
+      "more": "Explore services",
+      "detail": "Learn more"
+    },
+    "founder": {
+      "eyebrow": "Founder",
+      "title": "Design with depth, not just decoration",
+      "description": "Architect La Thien Phi, founder of AA Design, brings nearly two decades of architecture and interior design experience into residential, office and commercial projects.",
+      "quote": "Every project needs its own balance: the owner's way of living, the function of the space and the discipline to build it properly.",
+      "name": "La Thien Phi",
+      "role": "Architect, founder",
+      "more": "About AA Design",
+      "imageAlt": "Wooden arched door and display cabinet in a space designed by AA Design"
+    },
+    "testimonials": {
+      "eyebrow": "Clients",
+      "title": "What homeowners say",
+      "prev": "Previous",
+      "next": "Next"
+    }
+  },
+  "services": {
+    "hero": {
+      "eyebrow": "Services",
+      "title": "Architecture, interior design and turnkey construction",
+      "lead": "AA Design takes on single stages or the whole journey from idea to handover, for villas, premium apartments, offices, restaurants, hotels and resorts."
+    },
+    "scopeTitle": "What it covers",
+    "deliverablesTitle": "What you receive",
+    "examplesTitle": "Selected projects",
+    "typesTitle": "Types of spaces we have delivered",
+    "types": [
+      "Villas",
+      "Premium apartments",
+      "Offices",
+      "Restaurants, hotels and resorts",
+      "Schools",
+      "Townhouses and heritage houses"
+    ],
+    "items": [
+      {
+        "id": "interior",
+        "title": "Interior design",
+        "summary": "Layout, materials, lighting and furniture are coordinated from the 3D stage so the finished space follows the design intent.",
+        "scope": [
+          "Site survey and brief",
+          "Functional floor plan",
+          "Concept and 3D views of each room",
+          "Materials, colour, lighting and loose furniture"
+        ],
+        "deliverables": [
+          "Approved 3D visualizations",
+          "Interior technical drawings for construction",
+          "Materials and fixtures schedule"
+        ]
+      },
+      {
+        "id": "architecture",
+        "title": "Architectural design",
+        "summary": "Architecture concepts for villas, offices, restaurants, hotels and resorts, with a design direction that can actually be built.",
+        "scope": [
+          "Site, orientation and planning analysis",
+          "Floor plan and massing options",
+          "Facade and landscape design",
+          "Coordination with structure and building services"
+        ],
+        "deliverables": [
+          "Architectural scheme and visuals",
+          "Architectural design drawings",
+          "Building permit drawings (when needed)"
+        ]
+      },
+      {
+        "id": "all",
+        "title": "Turnkey construction",
+        "summary": "One point of contact from design to site: our team resolves construction details and hands over a result that follows the approved design.",
+        "scope": [
+          "Cost estimate and construction schedule",
+          "Joinery production and installation",
+          "On-site quality and materials supervision",
+          "Inspection and handover"
+        ],
+        "deliverables": [
+          "A finished space built to the design",
+          "Inspection and handover record",
+          "Warranty as set out in the contract"
+        ]
+      }
+    ]
+  },
+  "profile": {
+    "hero": {
+      "eyebrow": "About",
+      "title": "Nearly two decades of turning spaces into places to live",
+      "lead": "AA Design was founded by architect La Thien Phi and works alongside homeowners from the first design idea to the day the project is handed over.",
+      "founder": "Founder",
+      "name": "La Thien Phi",
+      "role": "Architect & Interior Designer",
+      "imageAlt": "Wooden arched door and display cabinet in an interior designed by AA Design"
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "title": "Design is more than arranging interiors",
+      "lead": "Every project has its own story, and design is the art of shaping ideal spaces for living and working.",
+      "paragraphs": [
+        "With nearly 20 years of experience in architecture and interior design, we have had the opportunity to work on a wide range of projects, from apartments and villas to offices and commercial spaces.",
+        "I believe a good space should look beautiful, be easy to use, and be resolved well enough to be built exactly as drawn."
+      ],
+      "imageAlt": "Neoclassical villa facade with a balcony and wall lanterns"
+    },
+    "philosophy": {
+      "eyebrow": "Design philosophy",
+      "title": "Three principles behind every project",
+      "items": [
+        {
+          "title": "Practicality",
+          "description": "Design should be beautiful while bringing comfort, convenience and optimized function."
+        },
+        {
+          "title": "Harmony",
+          "description": "Create a balanced relationship between function, aesthetics and the emotions of the people who use the space."
+        },
+        {
+          "title": "Detail",
+          "description": "Care for every detail, from spatial planning and material selection to lighting and color."
+        }
+      ]
+    },
+    "servicesLink": "See AA Design services"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Start a conversation about your space",
+    "description": "Speak directly with AA Design to define your space, design scope and consultation schedule.",
+    "reachTitle": "Contact details",
+    "personName": "Architect La Thien Phi",
+    "zalo": "Zalo",
+    "officeAddress": "Phu Thuong, Tay Ho, Hanoi",
+    "officeAddressDetail": "Lac Hong Westlake Building",
+    "hours": "10:00 - 17:00",
+    "openInMaps": "Open in Google Maps",
+    "mapTitle": "Map of the AA Design office",
+    "photoAlt": "Living room designed by AA Design"
+  },
+  "construction": {
+    "eyebrow": "Projects",
+    "title": "Interior design and architecture projects",
+    "description": "Selected AA Design projects, from villas and apartments to resorts, schools, offices and worship rooms across Vietnam.",
+    "count": "{{count}} projects",
+    "empty": "No matching projects",
+    "viewProject": "View project {{name}}",
+    "view": "View project",
+    "filters": {
+      "label": "Filter projects",
+      "scope": "Scope",
+      "location": "Location",
+      "all": "All",
+      "reset": "Clear filters"
+    },
+    "detail": {
+      "back": "All projects",
+      "facts": {
+        "type": "Scope",
+        "location": "Location",
+        "area": "Area",
+        "year": "Year",
+        "style": "Style",
+        "materials": "Main materials"
+      },
+      "highlightsTitle": "Design highlights",
+      "overviewLabel": "Overview",
+      "overviewTitle": "About the project",
+      "galleryTitle": "Project gallery",
+      "openImage": "View photo {{index}} fullscreen",
+      "imageCount": "{{count}} photos",
+      "relatedTitle": "Projects with the same scope",
+      "next": "Next project",
+      "previous": "Previous project",
+      "seoDescription": "{{name}} ({{address}}): {{phrase}} by AA Design.",
+      "seoPhotos": "View {{count}} project photos.",
+      "seoFillers": [
+        "See the details here.",
+        "Find more design inspiration here.",
+        "AA Design focuses on function and aesthetics.",
+        "AA Design delivers architecture, interior and turnkey construction."
+      ],
+      "seoCta": "Contact AA Design for a consultation.",
+      "seoTitle": "{{name}} – {{phrase}}, {{city}}",
+      "imageAlt": "{{space}}, {{name}} – {{phrase}} by AA Design",
+      "imageAltGeneric": "{{name}} – photo {{index}}, {{phrase}} by AA Design"
+    }
+  },
+  "project": {
+    "types": {
+      "all": "Full service",
+      "architecture": "Architecture",
+      "interior": "Interior"
+    },
+    "seoPhrase": {
+      "interior": "Interior design & construction",
+      "architecture": "Architectural design",
+      "all": "Architecture & interior design"
+    },
+    "spaces": {
+      "bathroom": "Bathroom",
+      "dressing": "Dressing room",
+      "worship": "Worship room",
+      "gym": "Gym",
+      "director": "Director's office",
+      "reading": "Reading room",
+      "facade": "Facade",
+      "restaurant": "Restaurant",
+      "cafe": "Cafe",
+      "lobby": "Lobby",
+      "living": "Living room",
+      "kitchen": "Kitchen",
+      "dining": "Dining room",
+      "bedroom": "Bedroom",
+      "stairs": "Staircase",
+      "family": "Family room",
+      "garden": "Garden"
+    }
+  },
+  "footer": {
+    "description": "Architecture, interior design and turnkey construction for spaces that need identity, function and refined completion.",
+    "navigationLabel": "Footer navigation",
+    "titleNavigation": "Explore",
+    "titleContact": "Contact",
+    "location": "Lac Hong Westlake, Tay Ho, Hanoi",
+    "copyright": "AA Design © {{year}}. All rights reserved."
+  },
+  "floatingContact": {
+    "label": "Quick contact",
+    "open": "Open quick contact",
+    "close": "Close",
+    "hint": "Questions? Ask AA Design",
+    "call": "Call {{phone}}",
+    "zalo": "Message us on Zalo"
+  },
+  "chat": {
+    "open": "Ask the AA Design assistant",
+    "close": "Close chat",
+    "title": "AA Design assistant",
+    "subtitle": "Automated answers by AI",
+    "greeting": "Hello! I'm the AA Design assistant. Would you like to know about our services, our process or past projects?",
+    "suggestions": [
+      "What kinds of projects does AA Design take on?",
+      "What are the steps of the design process?",
+      "Show me some villas you have designed"
+    ],
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "thinking": "Replying…",
+    "error": "The assistant is busy. Please try again later or message the architect on Zalo.",
+    "rateLimited": "You have asked quite a lot. Please try again in a few minutes or message the architect on Zalo.",
+    "disclaimer": "The AI assistant can make mistakes. Please confirm with the architect by Zalo or phone."
+  },
+  "seo": {
+    "title_homepage": "Luxury interior design and turnkey construction",
+    "description_homepage": "AA Design delivers luxury interior design and turnkey construction, creating refined living spaces. Contact AA Design for a consultation today.",
+    "title_profile": "La Thien Phi - Architect & Interior Designer",
+    "description_profile": "With nearly 20 years in architecture and interior design, La Thien Phi has completed projects from villas to offices. Contact AA Design for a consultation.",
+    "title_construction": "Interior design & architecture projects",
+    "description_construction": "Explore AA Design architecture, interior and turnkey construction projects across villas, apartments, offices and hotels. Contact AA Design for a consultation.",
+    "title_services": "Interior design, architecture & turnkey construction services",
+    "description_services": "AA Design offers interior design, architectural design and turnkey construction for villas, apartments, offices and hotels. See the scope and selected projects.",
+    "title_contact": "Interior design consultation contact",
+    "description_contact": "Contact AA Design for a consultation on architecture, interior design and turnkey construction for your villa, apartment, office, restaurant or hotel."
+  },
+  "seasons": {
+    "tet": {
+      "greeting": "Happy Lunar New Year 2027",
+      "ctaEyebrow": "Lunar New Year 2027",
+      "ctaTitle": "Start the new year with the home you want",
+      "ctaDescription": "Share your ideas over the holiday so the design is ready when building starts. Our architect will talk with you directly by phone or Zalo."
+    }
+  }
+}

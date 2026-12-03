@@ -1,0 +1,10 @@
+@use '../../../styles/tokens' as *;
+
+.page {
+  padding-top: calc(var(--header-height) + clamp(48px, 7vw, 104px));
+  padding-bottom: $section-space;
+}
+
+.inner {
+  @include inner;
+}
