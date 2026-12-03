@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { email, phoneNumber, phoneNumberHref, zaloHref } from '@/content/site';
+import { SeasonDecor } from '@/features/seasonal/Season';
 import type { Dictionary } from '@/lib/dictionary';
 import { fmt, localePath, type Locale } from '@/lib/i18n';
 
@@ -16,6 +17,7 @@ const Footer = ({ dict, locale }: { dict: Dictionary; locale: Locale }) => {
 
   return (
     <footer className={styles.footer}>
+      <SeasonDecor slot="footer" />
       <div className={styles.inner}>
         <div className={styles.brand}>
           <Link href={localePath(locale, '/')} className={styles.logo}>

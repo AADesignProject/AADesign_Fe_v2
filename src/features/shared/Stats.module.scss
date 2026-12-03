@@ -1,35 +1,48 @@
 @use '../../styles/tokens' as *;
 
+// A row of large figures, each with a short label, divided by hairlines.
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 32px);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  border-top: 1px solid $border;
+}
 
-  @include down(md) {
-    grid-template-columns: 1fr;
+// <dl> needs the label (dt) before the figure (dd); column-reverse shows the
+// figure on top.
+.item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 32px clamp(20px, 3vw, 40px) 8px 0;
+
+  & + & {
+    padding-left: clamp(20px, 3vw, 40px);
+    border-left: 1px solid $border;
   }
 
-  li {
-    padding-top: 22px;
-    border-top: 1px solid $border;
+  @include down(sm) {
+    & + & {
+      padding-left: 0;
+      border-left: 0;
+      border-top: 1px solid $border;
+    }
   }
 
-  strong {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: clamp(52px, 7vw, 104px);
-    font-variant-numeric: tabular-nums;
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-
-  span {
-    display: block;
+  dt {
     max-width: 26ch;
-    margin-top: 14px;
     color: $muted;
     font-size: 15px;
     line-height: 1.6;
+  }
+
+  // Large text only, so the decorative accent passes contrast.
+  dd {
+    color: $accent;
+    font-family: var(--font-heading);
+    font-size: clamp(56px, 6.4vw, 104px);
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
 }

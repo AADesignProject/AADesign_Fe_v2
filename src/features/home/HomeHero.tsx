@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useRef } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { getImageProps } from 'next/image';
 import Link from 'next/link';
 
@@ -10,6 +10,7 @@ import { useScrollAnimation } from '@/lib/gsap';
 import { localePath, type Locale } from '@/lib/i18n';
 import { resolveImageUrl } from '@/lib/images';
 import type { Project } from '@/lib/projects';
+import { SeasonDecor, SeasonGreeting } from '@/features/seasonal/Season';
 
 import styles from './home.module.scss';
 
@@ -17,14 +18,30 @@ import styles from './home.module.scss';
 // pre-cropped file instead of the 1920px original.
 const mobileHeroImage = '/images/hero/hero-mobile.webp';
 
+// shortcut: free Pexels stock clip (Rene Strgar, Pexels licence) as a layout
+// placeholder; replace with AA Design's own flycam before going live, since
+// visitors will take it for the studio's work.
+const heroVideo = '/videos/hero-placeholder.mp4';
+// Phones in portrait and reduced-motion visitors keep the still photo (and
+// never download the clip).
+const stillOnly =
+  '(prefers-reduced-motion: reduce), (max-width: 767px) and (orientation: portrait)';
+
 type Props = {
   project: Project;
   text: Dictionary['home']['hero'];
+  seasons: Dictionary['seasons'];
   locale: Locale;
 };
 
-const HomeHero = ({ project, text, locale }: Props) => {
+const HomeHero = ({ project, text, seasons, locale }: Props) => {
   const ref = useRef<HTMLElement>(null);
+  const [video, setVideo] = useState(false);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    setVideo(!window.matchMedia(stillOnly).matches);
+  }, []);
 
   // Slow zoom/drift of the photo and a gentle lift of the title on scroll.
   useScrollAnimation(ref, ({ gsap, mobile }) => {
@@ -77,9 +94,24 @@ const HomeHero = ({ project, text, locale }: Props) => {
           {/* eslint-disable-next-line jsx-a11y/alt-text -- alt is in `image` */}
           <img {...image} className={styles.heroImage} />
         </picture>
+        {video && (
+          // Fades in over the photo once it actually plays.
+          <video
+            className={styles.heroVideo}
+            src={heroVideo}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+            data-playing={playing || undefined}
+            onPlaying={() => setPlaying(true)}
+          />
+        )}
       </div>
       <div className={styles.heroOverlay} />
       <div className={styles.heroContent} data-hero-content>
+        <SeasonGreeting copy={seasons} className={styles.heroGreeting} />
         <h1>
           {text.titleLines.map((line, index) => (
             <Fragment key={line}>
@@ -101,6 +133,7 @@ const HomeHero = ({ project, text, locale }: Props) => {
               {text.secondaryCta}
             </Button>
           </div>
+          <SeasonDecor slot="hero" />
           <Link
             href={localePath(locale, `/construction/${project.slug}`)}
             className={styles.heroCaption}

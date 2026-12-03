@@ -1,68 +1,113 @@
 @use '../../styles/tokens' as *;
 
+$slide: 0.4s cubic-bezier(0.22, 0.8, 0.2, 1); // same as the header
+
+// One bar: scope tabs on the left, place + count on the right. It sticks
+// under the header and slides up with it when the header hides.
 .filters {
-  display: grid;
-  gap: 18px;
-  margin-bottom: clamp(36px, 5vw, 64px);
-  padding-block: 24px;
-  border-block: 1px solid $border;
-}
-
-.group {
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  align-items: start;
-  gap: 8px 24px;
-
-  @include down(md) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.groupLabel {
-  @include eyebrow;
-  padding-top: 12px;
-
-  @include down(md) {
-    padding-top: 0;
-  }
-}
-
-.chips {
+  position: sticky;
+  z-index: 10;
+  top: var(--header-height);
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+  padding-block: 14px;
+  border-bottom: 1px solid $border;
+  background: color-mix(in srgb, $surface 94%, transparent);
+  backdrop-filter: blur(8px);
+  transition: top $slide;
+
+  // Full-bleed backdrop so content doesn't show at the sides while sticky.
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, $surface 94%, transparent);
+  clip-path: inset(0 -100vmax);
 }
 
-.chip {
-  min-height: 40px;
-  padding: 0 16px;
-  border: 1px solid $border;
-  border-radius: 999px;
-  font-size: 14px;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+:global(body):has(header[data-hidden]) .filters {
+  top: 0;
+}
 
-  &:hover {
-    border-color: $primary-dark;
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+.tab {
+  position: relative;
+  min-height: 44px;
+  color: $muted;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+
+  // Underline grows from the left under the active tab.
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: 6px;
+    left: 0;
+    height: 1.5px;
+    background: $ink;
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s $ease-out;
   }
 
+  &:hover,
   &.active {
-    border-color: $primary-dark;
-    background: $primary-dark;
-    color: $white;
+    color: $ink;
+  }
+
+  &.active::after {
+    transform: scaleX(1);
   }
 }
 
-.count {
+.side {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 20px;
+}
+
+.select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  span {
+    @include eyebrow;
+  }
+
+  select {
+    min-height: 40px;
+    padding: 0 36px 0 16px;
+    border: 1px solid $border;
+    border-radius: 999px;
+    appearance: none;
+    background: $surface
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23171714' stroke-width='1.4'/%3E%3C/svg%3E")
+      no-repeat right 14px center;
+    color: $ink;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+
+    &:hover {
+      border-color: $primary-dark;
+    }
+  }
+}
+
+.count {
   color: $muted;
   font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
 
 .reset {
@@ -74,11 +119,18 @@
   text-underline-offset: 6px;
 }
 
-// Even 3-column grid with one photo ratio: no holes for any project count.
+// Magazine rhythm: every 7 cards, two of them ([data-wide]) span two columns.
+// `dense` back-fills any gap a filter leaves behind.
 .grid {
   display: grid;
+  grid-auto-flow: dense;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(40px, 4vw, 64px) clamp(16px, 2vw, 32px);
+
+  li[data-wide] {
+    --card-ratio: 16 / 9;
+    grid-column: span 2;
+  }
 
   @include down(lg) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -86,6 +138,10 @@
 
   @include down(sm) {
     grid-template-columns: 1fr;
+
+    li[data-wide] {
+      grid-column: auto;
+    }
   }
 }
 
@@ -93,4 +149,11 @@
   padding-block: 64px;
   color: $muted;
   text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filters,
+  .tab::after {
+    transition: none;
+  }
 }

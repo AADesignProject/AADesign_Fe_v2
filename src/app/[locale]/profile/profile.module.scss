@@ -4,10 +4,6 @@
   @include inner;
 }
 
-.eyebrow {
-  @include eyebrow;
-}
-
 // ---------------------------------------------------------------- hero
 
 .hero {
@@ -24,28 +20,15 @@
   }
 }
 
+// SectionHead's bottom margin spaces the title from the signature.
 .heroText {
   display: grid;
   justify-items: start;
-  gap: 24px;
-
-  h1 {
-    @include display;
-    font-size: clamp(36px, 5vw, 76px);
-  }
-}
-
-.lead {
-  max-width: 52ch;
-  color: $muted;
-  font-size: 18px;
-  line-height: 1.75;
 }
 
 .signature {
   display: grid;
   gap: 4px;
-  margin-top: 8px;
   padding-left: 20px;
   border-left: 2px solid $accent;
 
@@ -59,10 +42,12 @@
     font-weight: 400;
   }
 
-  em {
+  .role {
     color: $muted;
     font-size: 14px;
-    font-style: normal;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
   }
 }
 
@@ -72,6 +57,11 @@
   border-radius: 999px 999px 0 0;
   background: $surface-muted;
 
+  // Keep the photo's arched door inside the arch frame.
+  img {
+    object-position: 75% center;
+  }
+
   @include down(lg) {
     max-width: 520px;
   }
@@ -79,8 +69,9 @@
 
 // ------------------------------------------------------- stats / story
 
+// No top padding: the numbers belong to the hero above them.
 .stats {
-  padding-block: $section-space-tight;
+  padding-bottom: $section-space-tight;
 }
 
 .story {
@@ -111,11 +102,11 @@
   }
 }
 
-.storyLead {
-  color: $ink !important;
+.storyBody .storyLead {
+  color: $ink;
   font-family: var(--font-heading);
-  font-size: clamp(20px, 2vw, 26px) !important;
-  line-height: 1.5 !important;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.5;
 }
 
 .storyMedia {
@@ -132,20 +123,14 @@
 
 .philosophy {
   padding-block: $section-space;
-
-  .inner {
-    display: grid;
-    justify-items: start;
-  }
 }
 
 .principles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(24px, 3vw, 48px);
-  width: 100%;
 
-  @include down(lg) {
+  @include down(md) {
     grid-template-columns: 1fr;
   }
 
@@ -169,17 +154,8 @@
   }
 
   p {
+    max-width: 60ch;
     color: $muted;
     line-height: 1.75;
-  }
-}
-
-.quote {
-  max-width: 30ch;
-  margin-block: clamp(56px, 8vw, 112px) 32px;
-
-  p {
-    @include heading;
-    font-style: italic;
   }
 }

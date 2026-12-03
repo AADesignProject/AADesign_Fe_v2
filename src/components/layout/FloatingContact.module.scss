@@ -1,42 +1,269 @@
 @use '../../styles/tokens' as *;
 
+// Slight overshoot on the way in, like iOS menus.
+$spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+$shadow: 0 8px 24px rgba(23, 23, 20, 0.22);
+
 .stack {
   position: fixed;
   right: max(16px, env(safe-area-inset-right));
   bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 2500;
-  display: grid;
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
 }
 
-// Brand colours instead of Zalo blue / bright green, and no endless pulse.
-.action {
-  display: inline-flex;
-  width: 52px;
-  height: 52px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  box-shadow: 0 8px 24px rgba(23, 23, 20, 0.22);
-  color: $white;
-  transition:
-    transform 0.25s ease,
-    background-color 0.25s ease;
+// Soft shade from the corner while the menu is open; tap it to close.
+.scrim {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    circle at 100% 100%,
+    rgba(23, 23, 20, 0.42),
+    rgba(23, 23, 20, 0.14) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
 
-  &:hover,
-  &:focus-visible {
-    transform: translateY(-2px);
+  .stack[data-open] & {
+    opacity: 1;
+    pointer-events: auto;
   }
+}
+
+// --- Fan-out menu ---------------------------------------------------------
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+
+  // Closing: top item leaves first, quickly.
+  li {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px) scale(0.6);
+    transform-origin: calc(100% - 28px) 100%;
+    transition:
+      opacity 0.16s ease,
+      transform 0.2s ease-in;
+    transition-delay: calc((2 - var(--i)) * 30ms);
+  }
+
+  // Opening: rises from the button, nearest item first.
+  .stack[data-open] & li {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    transition:
+      opacity 0.25s ease,
+      transform 0.5s $spring;
+    transition-delay: calc(var(--i) * 55ms);
+  }
+}
+
+.item {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  margin-right: 4px; // centres the 48px icons over the 56px button
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover .icon,
+  &:focus-visible .icon {
+    transform: scale(1.08);
+  }
+
+  &:hover .label {
+    background: $white;
+  }
+}
+
+.label {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: $surface;
+  box-shadow: 0 6px 20px rgba(23, 23, 20, 0.16);
+  color: $ink;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: $shadow;
+  color: $white;
+  font-size: 18px;
+  place-items: center;
+  transition: transform 0.25s $ease-out;
 }
 
 .zalo {
   background: $primary-dark;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
 .phone {
   background: $accent-text;
+}
+
+.chat {
+  background: $primary;
+}
+
+// --- Main button ----------------------------------------------------------
+
+.mainWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.main {
+  position: relative;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: $primary;
+  box-shadow: $shadow;
+  color: $white;
+  cursor: pointer;
+  font-size: 22px;
+  place-items: center;
+  transition:
+    background 0.3s ease,
+    transform 0.25s $ease-out;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  // A few soft rings after load to catch the eye; never endless.
+  &::after {
+    position: absolute;
+    inset: 0;
+    border: 2px solid $primary;
+    border-radius: inherit;
+    opacity: 0;
+    animation: ping 2.2s $ease-out 2s 3;
+    content: '';
+    pointer-events: none;
+  }
+
+  svg {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.2s ease,
+      transform 0.4s $spring;
+  }
+
+  &[data-active] {
+    background: $ink;
+
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+.mainClose {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
   font-size: 18px;
+}
+
+.main[data-active] {
+  .mainIdle {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+  }
+
+  .mainClose {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+// Speech bubble that slides out once, a few seconds after load.
+.hint {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  padding: 10px 14px;
+  border-radius: 14px 14px 4px;
+  background: $surface;
+  box-shadow: 0 6px 20px rgba(23, 23, 20, 0.16);
+  color: $ink;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 -50%;
+  white-space: nowrap;
+  animation: hint 9s $ease-out 3s both;
+}
+
+@keyframes hint {
+  0% {
+    opacity: 0;
+    transform: translateX(10px) scale(0.92);
+  }
+  6%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu li,
+  .stack[data-open] .menu li {
+    transform: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .main::after {
+    animation: none;
+  }
+
+  .main svg {
+    transition: opacity 0.15s ease;
+  }
 }

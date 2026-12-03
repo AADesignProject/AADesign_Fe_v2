@@ -4,8 +4,9 @@ import { getProjects } from '@/lib/projects';
 
 import styles from './Stats.module.scss';
 
-// One set of numbers for the whole site. Project and city counts come from the
-// portfolio data, so they can never contradict the projects page.
+// One row of figures for the whole site, from `stats.items` in the locales.
+// {{projects}} is counted from the portfolio, so it can never contradict the
+// projects page; other figures are the studio's own numbers.
 const Stats = ({
   dict,
   locale,
@@ -15,21 +16,20 @@ const Stats = ({
   locale: Locale;
   className?: string;
 }) => {
-  const projects = getProjects(locale);
-  const counts = {
-    projects: projects.length,
-    cities: new Set(projects.map((project) => project.city)).size,
+  const vars = {
+    years: dict.stats.years,
+    projects: getProjects(locale).length,
   };
 
   return (
-    <ul className={`${styles.stats} ${className ?? ''}`}>
-      {dict.stats.items.map((stat) => (
-        <li key={stat.label} data-reveal>
-          <strong>{fmt(stat.value, counts)}</strong>
-          <span>{stat.label}</span>
-        </li>
+    <dl className={`${styles.stats} ${className ?? ''}`}>
+      {dict.stats.items.map((item) => (
+        <div key={item.label} className={styles.item} data-reveal>
+          <dt>{item.label}</dt>
+          <dd>{fmt(item.value, vars)}</dd>
+        </div>
       ))}
-    </ul>
+    </dl>
   );
 };
 

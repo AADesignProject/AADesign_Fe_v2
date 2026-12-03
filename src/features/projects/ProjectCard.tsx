@@ -13,6 +13,7 @@ type Props = {
   alt: string;
   sizes?: string;
   preload?: boolean;
+  cta?: string; // shown over the photo on hover, e.g. "View project"
 };
 
 // Photo with name, place and scope underneath, always visible (touch,
@@ -24,6 +25,7 @@ const ProjectCard = ({
   alt,
   sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw',
   preload,
+  cta,
 }: Props) => (
   <Link href={href} className={styles.card}>
     <span className={styles.frame}>
@@ -34,6 +36,11 @@ const ProjectCard = ({
         sizes={sizes}
         preload={preload}
       />
+      {cta && (
+        <span className={styles.cta} aria-hidden="true">
+          {cta} <span>→</span>
+        </span>
+      )}
     </span>
     <span className={styles.caption}>
       <span className={styles.name}>{project.name}</span>

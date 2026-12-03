@@ -29,15 +29,15 @@
     "office": "Office"
   },
   "stats": {
+    "years": "20",
     "items": [
-      { "value": "~20", "label": "Years in architecture and interiors" },
       {
-        "value": "{{projects}}",
-        "label": "Featured projects in our portfolio"
+        "value": "{{years}}",
+        "label": "Nearly two decades of architecture and interiors"
       },
       {
-        "value": "{{cities}}",
-        "label": "Provinces and cities we have built in"
+        "value": "{{projects}}",
+        "label": "Selected projects, from the north of Vietnam to the south"
       }
     ]
   },
@@ -51,6 +51,7 @@
   "process": {
     "eyebrow": "Process",
     "title": "From consultation to handover",
+    "illustration": "Illustration: a house floor plan drawn up step by step",
     "items": [
       {
         "title": "Consultation",
@@ -75,7 +76,13 @@
     ]
   },
   "faq": {
+    "eyebrow": "FAQ",
     "title": "Questions before starting a project",
+    "lead": "What clients ask us most about timing, cost and construction. Tap to see the answers.",
+    "open": "See all questions",
+    "close": "Close",
+    "askLead": "Didn't find what you need?",
+    "ask": "Ask the AA Design assistant",
     "items": [
       {
         "question": "How long does design take?",
@@ -124,7 +131,8 @@
     "services": {
       "eyebrow": "Services",
       "title": "One team, from drawing to built space",
-      "more": "Explore services"
+      "more": "Explore services",
+      "detail": "Learn more"
     },
     "founder": {
       "eyebrow": "Founder",
@@ -138,7 +146,9 @@
     },
     "testimonials": {
       "eyebrow": "Clients",
-      "title": "What homeowners say"
+      "title": "What homeowners say",
+      "prev": "Previous",
+      "next": "Next"
     }
   },
   "services": {
@@ -248,8 +258,7 @@
         }
       ]
     },
-    "servicesLink": "See AA Design services",
-    "quote": "In every project, function, aesthetics and emotion should come together as one."
+    "servicesLink": "See AA Design services"
   },
   "contact": {
     "eyebrow": "Contact",
@@ -272,6 +281,7 @@
     "count": "{{count}} projects",
     "empty": "No matching projects",
     "viewProject": "View project {{name}}",
+    "view": "View project",
     "filters": {
       "label": "Filter projects",
       "scope": "Scope",
@@ -353,8 +363,29 @@
   },
   "floatingContact": {
     "label": "Quick contact",
+    "open": "Open quick contact",
+    "close": "Close",
+    "hint": "Questions? Ask AA Design",
     "call": "Call {{phone}}",
-    "zalo": "Chat with AA Design on Zalo"
+    "zalo": "Message us on Zalo"
+  },
+  "chat": {
+    "open": "Ask the AA Design assistant",
+    "close": "Close chat",
+    "title": "AA Design assistant",
+    "subtitle": "Automated answers by AI",
+    "greeting": "Hello! I'm the AA Design assistant. Would you like to know about our services, our process or past projects?",
+    "suggestions": [
+      "What kinds of projects does AA Design take on?",
+      "What are the steps of the design process?",
+      "Show me some villas you have designed"
+    ],
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "thinking": "Replying…",
+    "error": "The assistant is busy. Please try again later or message the architect on Zalo.",
+    "rateLimited": "You have asked quite a lot. Please try again in a few minutes or message the architect on Zalo.",
+    "disclaimer": "The AI assistant can make mistakes. Please confirm with the architect by Zalo or phone."
   },
   "seo": {
     "title_homepage": "Luxury interior design and turnkey construction",
@@ -367,5 +398,13 @@
     "description_services": "AA Design offers interior design, architectural design and turnkey construction for villas, apartments, offices and hotels. See the scope and selected projects.",
     "title_contact": "Interior design consultation contact",
     "description_contact": "Contact AA Design for a consultation on architecture, interior design and turnkey construction for your villa, apartment, office, restaurant or hotel."
+  },
+  "seasons": {
+    "tet": {
+      "greeting": "Happy Lunar New Year 2027",
+      "ctaEyebrow": "Lunar New Year 2027",
+      "ctaTitle": "Start the new year with the home you want",
+      "ctaDescription": "Share your ideas over the holiday so the design is ready when building starts. Our architect will talk with you directly by phone or Zalo."
+    }
   }
 }

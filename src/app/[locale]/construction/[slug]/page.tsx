@@ -195,30 +195,36 @@ export default async function ProjectPage({ params }: Props) {
         />
       </section>
 
+      {/* The next project as a large photo, to carry the visitor on. */}
       <nav className={styles.pager} aria-label={dict.nav.construction}>
         <Link
           href={localePath(locale, `/construction/${previous.slug}`)}
           rel="prev"
+          className={styles.prevLink}
         >
-          <span>{d.previous}</span>
-          <strong>{previous.name}</strong>
+          <span aria-hidden="true">←</span> {d.previous}: {previous.name}
         </Link>
         <Link
           href={localePath(locale, `/construction/${next.slug}`)}
           rel="next"
-          className={styles.pagerNext}
+          className={styles.nextBanner}
         >
-          <span>{d.next}</span>
-          <strong>{next.name}</strong>
+          <Image
+            src={resolveImageUrl(next.thumbnail)}
+            alt=""
+            fill
+            sizes="(max-width: 1440px) 100vw, 1300px"
+          />
+          <span className={styles.nextText}>
+            <span>{d.next}</span>
+            <strong>{next.name}</strong>
+            <em>{next.address}</em>
+          </span>
+          <span className={styles.nextArrow} aria-hidden="true">
+            →
+          </span>
         </Link>
       </nav>
-
-      <ContactCta
-        dict={dict}
-        locale={locale}
-        title={dict.cta.similarTitle}
-        description={dict.cta.similarDescription}
-      />
 
       {related.length > 0 && (
         <section className={styles.related} aria-labelledby="related-title">
@@ -242,6 +248,13 @@ export default async function ProjectPage({ params }: Props) {
           </ul>
         </section>
       )}
+
+      <ContactCta
+        dict={dict}
+        locale={locale}
+        title={dict.cta.similarTitle}
+        description={dict.cta.similarDescription}
+      />
     </article>
   );
 }

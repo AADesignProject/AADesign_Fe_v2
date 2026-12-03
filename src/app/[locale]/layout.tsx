@@ -9,6 +9,8 @@ import ClientEffects from '@/components/layout/ClientEffects';
 import FloatingContact from '@/components/layout/FloatingContact';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
+import { SeasonDecor } from '@/features/seasonal/Season';
+import { seasonScript } from '@/features/seasonal/seasons';
 import { getDictionary } from '@/lib/dictionary';
 import { hasLocale, locales } from '@/lib/i18n';
 import { siteUrl } from '@/lib/seo';
@@ -58,7 +60,15 @@ export default async function LocaleLayout({
   const dict = getDictionary(locale);
 
   return (
-    <html lang={locale} className={`${body.variable} ${heading.variable}`}>
+    // suppressHydrationWarning: the season script sets data-season on <html>.
+    <html
+      lang={locale}
+      className={`${body.variable} ${heading.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
+      </head>
       <body>
         <a href="#main-content" className="skip-link">
           {dict.aria.skipToContent}
@@ -72,8 +82,9 @@ export default async function LocaleLayout({
         />
         <main id="main-content">{children}</main>
         <Footer dict={dict} locale={locale} />
-        <FloatingContact text={dict.floatingContact} />
+        <FloatingContact text={dict.floatingContact} chat={dict.chat} />
         <ClientEffects />
+        <SeasonDecor slot="page" />
         <Analytics />
         <SpeedInsights />
       </body>

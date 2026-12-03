@@ -5,7 +5,7 @@ import SectionHead from '@/components/ui/SectionHead';
 import ProjectCard from '@/features/projects/ProjectCard';
 import ContactCta from '@/features/shared/ContactCta';
 import Faq from '@/features/shared/Faq';
-import ProcessSteps from '@/features/shared/ProcessSteps';
+import ProcessDrawing from '@/features/services/ProcessDrawing';
 import { getDictionary } from '@/lib/dictionary';
 import { localePath, type Locale } from '@/lib/i18n';
 import { getProjectPhrase } from '@/lib/project-seo';
@@ -160,8 +160,8 @@ export default async function ServicesPage({ params }: Props) {
         </div>
       </section>
 
-      <ProcessSteps dict={dict} />
-      <Faq dict={dict} />
+      <ProcessDrawing text={dict.process} />
+      <Faq text={dict.faq} />
       <ContactCta dict={dict} locale={locale} />
     </>
   );

@@ -43,6 +43,12 @@ Nằm trong bundle trình duyệt, không đặt bí mật ở đây.
 | `NEXT_PUBLIC_LINK_S3`                  | rỗng                   | origin CDN ảnh (không có `/` cuối); rỗng = ảnh lấy từ `public/` |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | rỗng                   | thẻ xác minh Google Search Console               |
 
+### Chỉ ở server
+
+| Biến                | Mặc định | Dùng cho                                                                                              |
+| ------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| `ANTHROPIC_API_KEY` | rỗng     | trợ lý chat (`/api/chat`, Claude API); rỗng = khung chat báo "trợ lý đang bận". Kiến thức của bot lấy từ `src/content`, sửa nội dung trang là bot cập nhật theo |
+
 ## Cấu trúc
 
 ```

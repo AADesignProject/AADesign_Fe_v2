@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { IoClose, IoMenu } from 'react-icons/io5';
 
 import { email, phoneNumber, phoneNumberHref } from '@/content/site';
+import { SeasonDecor } from '@/features/seasonal/Season';
 import type { Dictionary } from '@/lib/dictionary';
 import { localePath, stripLocale, type Locale } from '@/lib/i18n';
 
@@ -149,6 +150,8 @@ const Header = ({ locale, nav, aria, switchTo, hours }: Props) => {
         className={`${styles.header} ${isOverlay ? styles.overlay : ''} ${
           isHidden && !isMenuOpen ? styles.hidden : ''
         }`}
+        // Lets sticky bars below (e.g. project filters) slide up with it.
+        data-hidden={(isHidden && !isMenuOpen) || undefined}
       >
         <div className={styles.bar}>
           <Link href={home} className={styles.logo}>
@@ -191,6 +194,7 @@ const Header = ({ locale, nav, aria, switchTo, hours }: Props) => {
             </button>
           </div>
         </div>
+        <SeasonDecor slot="header" />
       </header>
 
       {/* Outside <header>: a transformed ancestor would break position: fixed. */}

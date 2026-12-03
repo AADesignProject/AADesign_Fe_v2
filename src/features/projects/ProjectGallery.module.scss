@@ -1,66 +1,40 @@
 @use '../../styles/tokens' as *;
 
-.gallery {
+// One full-width photo, then a pair, repeating. A photo left alone at the
+// end of a pair takes the full width instead.
+.grid {
   display: grid;
-  gap: 12px;
-}
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
 
-.main {
-  width: 100%;
+  li:nth-child(3n + 1),
+  li:last-child:nth-child(3n + 2) {
+    grid-column: 1 / -1;
+  }
 
-  :global(.swiper-button-prev),
-  :global(.swiper-button-next) {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: rgba(252, 249, 243, 0.9);
-    color: $ink;
-
-    &::after {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    svg {
-      width: 14px;
-      height: 14px;
-    }
+  @include down(sm) {
+    grid-template-columns: 1fr;
   }
 }
 
-.slide {
+.photo {
+  position: relative;
   display: block;
   width: 100%;
-  cursor: zoom-in;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
   background: $surface-muted;
+  cursor: zoom-in;
 
   img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 2;
     object-fit: cover;
-  }
-}
-
-.thumbs {
-  width: 100%;
-}
-
-.thumb {
-  width: 120px !important;
-  cursor: pointer;
-  opacity: 0.5;
-  transition: opacity 0.2s ease;
-
-  &:global(.swiper-slide-thumb-active),
-  &:hover {
-    opacity: 1;
+    transition: transform 1.2s $ease-out;
   }
 
-  img {
-    width: 120px;
-    height: 80px;
-    object-fit: cover;
+  @media (hover: hover) {
+    &:hover img {
+      transform: scale(1.03);
+    }
   }
 }
 
@@ -82,6 +56,7 @@
 .lightboxImage {
   position: absolute;
   inset: 72px clamp(16px, 6vw, 96px);
+  animation: photoIn 0.4s ease both;
 
   img {
     object-fit: contain;
@@ -134,4 +109,20 @@
 
 .next {
   right: 12px;
+}
+
+@keyframes photoIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo img {
+    transition: none;
+  }
+
+  .lightboxImage {
+    animation: none;
+  }
 }

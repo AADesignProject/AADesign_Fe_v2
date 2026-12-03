@@ -1,6 +1,7 @@
 @use '../../styles/tokens' as *;
 
 .footer {
+  position: relative; // seasonal decorations stand on its top edge
   background: $ink;
   color: $white;
 }

@@ -1,0 +1,146 @@
+@use '../../styles/tokens' as *;
+
+.process {
+  padding-block: $section-space;
+  background: $ink;
+  color: $white;
+}
+
+.inner {
+  @include inner;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(32px, 6vw, 96px);
+
+  @include down(md) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+// Sticky: the drawing stays in view while the steps scroll past it.
+.figure {
+  position: sticky;
+  top: calc(#{$header-height} + 24px);
+  align-self: start;
+  display: grid;
+  gap: 12px;
+
+  figcaption {
+    color: $muted-light;
+    font-size: 13px;
+  }
+
+  @include down(md) {
+    z-index: 1;
+    top: $header-height-mobile;
+    padding-block: 12px;
+    background: $ink;
+
+    figcaption {
+      display: none;
+    }
+  }
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - #{$header-height} - 96px);
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.82);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  @include down(md) {
+    max-height: 40vh;
+  }
+}
+
+.wall {
+  stroke-width: 2.6;
+}
+
+.thin {
+  stroke-width: 1;
+}
+
+.hatch {
+  stroke-width: 0.75;
+  opacity: 0.35;
+}
+
+.accent {
+  stroke: $accent-light;
+}
+
+// Faint by default (finished drawing); the animation brings it up first.
+.sketch {
+  opacity: 0.25;
+}
+
+.dashed {
+  stroke-dasharray: 4 6;
+}
+
+.fill {
+  fill: color-mix(in srgb, $accent 10%, transparent);
+  stroke: none;
+}
+
+.text {
+  fill: $muted-light;
+  stroke: none;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.steps {
+  display: grid;
+}
+
+// Each step gets scroll room so its layer can draw while it passes.
+.step {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  min-height: 62vh;
+  padding-block: 24px;
+  border-top: 1px solid $border-light;
+  transition: opacity 0.4s ease;
+
+  h3 {
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.25;
+  }
+
+  p {
+    max-width: 44ch;
+    color: $muted-light;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  @include down(md) {
+    min-height: 46vh;
+  }
+
+  .process[data-motion] &:not(.active) {
+    opacity: 0.4;
+  }
+}
+
+.active {
+  opacity: 1;
+}
+
+.number {
+  color: $accent-light;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}

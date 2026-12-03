@@ -3,14 +3,6 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { IoChevronBack, IoChevronForward, IoClose } from 'react-icons/io5';
-import type { Swiper as SwiperClass } from 'swiper/types';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { A11y, FreeMode, Keyboard, Navigation, Thumbs } from 'swiper/modules';
-
-import 'swiper/css';
-import 'swiper/css/free-mode';
-import 'swiper/css/navigation';
-import 'swiper/css/thumbs';
 
 import { fmt } from '@/lib/i18n';
 import { resolveImageUrl } from '@/lib/images';
@@ -28,21 +20,18 @@ type Props = {
   };
 };
 
-// Slider + thumbnails; a click opens the photo full screen in a native
-// <dialog> (focus stays inside, Esc closes). Slider and lightbox share one
-// index, so closing returns to the photo you ended on.
+// Every 3 photos: one full width, then a pair (see the stylesheet).
+const isFull = (index: number) => index % 3 === 0;
+
+// Every photo laid out on the page, magazine style; a click opens it full
+// screen in a native <dialog> (focus stays inside, Esc closes) where the
+// arrows step through the rest.
 const ProjectGallery = ({ images, text }: Props) => {
-  const [main, setMain] = useState<SwiperClass | null>(null);
-  const [thumbs, setThumbs] = useState<SwiperClass | null>(null);
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
 
-  const go = (next: number) => {
-    const target = (next + images.length) % images.length;
-    setIndex(target);
-    main?.slideTo(target);
-  };
+  const go = (next: number) => setIndex((next + images.length) % images.length);
 
   useEffect(() => {
     const node = dialog.current;
@@ -54,61 +43,34 @@ const ProjectGallery = ({ images, text }: Props) => {
   const current = images[index];
 
   return (
-    <div className={styles.gallery}>
-      <Swiper
-        onSwiper={setMain}
-        spaceBetween={10}
-        navigation
-        keyboard={{ enabled: true }}
-        a11y={{ prevSlideMessage: text.previous, nextSlideMessage: text.next }}
-        onSlideChange={(swiper) => setIndex(swiper.activeIndex)}
-        thumbs={{ swiper: thumbs && !thumbs.destroyed ? thumbs : null }}
-        modules={[A11y, FreeMode, Keyboard, Navigation, Thumbs]}
-        className={styles.main}
-      >
+    <>
+      <ul className={styles.grid}>
         {images.map((image, i) => (
-          <SwiperSlide key={image.src}>
+          <li key={image.src} data-reveal>
             <button
               type="button"
-              className={styles.slide}
-              onClick={() => setOpen(true)}
+              className={styles.photo}
+              onClick={() => {
+                setIndex(i);
+                setOpen(true);
+              }}
               aria-label={fmt(text.openImage, { index: i + 1 })}
             >
               <Image
                 src={resolveImageUrl(image.src)}
                 alt={image.alt}
-                width={1920}
-                height={1280}
-                sizes="(max-width: 1440px) 100vw, 1300px"
+                fill
+                sizes={
+                  isFull(i)
+                    ? '(max-width: 1440px) 100vw, 1300px'
+                    : '(max-width: 640px) 100vw, (max-width: 1440px) 50vw, 650px'
+                }
+                preload={i === 0}
               />
             </button>
-          </SwiperSlide>
+          </li>
         ))}
-      </Swiper>
-
-      {images.length > 1 && (
-        <Swiper
-          onSwiper={setThumbs}
-          spaceBetween={10}
-          slidesPerView="auto"
-          freeMode
-          watchSlidesProgress
-          modules={[FreeMode, Thumbs]}
-          className={styles.thumbs}
-        >
-          {images.map((image) => (
-            <SwiperSlide key={image.src} className={styles.thumb}>
-              <Image
-                src={resolveImageUrl(image.src)}
-                alt=""
-                width={240}
-                height={160}
-                sizes="120px"
-              />
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      )}
+      </ul>
 
       <dialog
         ref={dialog}
@@ -126,7 +88,7 @@ const ProjectGallery = ({ images, text }: Props) => {
       >
         {open && current && (
           <>
-            <div className={styles.lightboxImage}>
+            <div className={styles.lightboxImage} key={current.src}>
               <Image
                 src={resolveImageUrl(current.src)}
                 alt={current.alt}
@@ -169,7 +131,7 @@ const ProjectGallery = ({ images, text }: Props) => {
           </>
         )}
       </dialog>
-    </div>
+    </>
   );
 };
 

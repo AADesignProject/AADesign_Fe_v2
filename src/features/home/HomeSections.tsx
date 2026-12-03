@@ -5,6 +5,7 @@ import Parallax from '@/components/ui/Parallax';
 import SectionHead from '@/components/ui/SectionHead';
 import testimonials from '@/content/testimonials.json';
 import Stats from '@/features/shared/Stats';
+import Testimonials from '@/features/home/Testimonials';
 import type { Dictionary } from '@/lib/dictionary';
 import { localePath, type Locale } from '@/lib/i18n';
 import { resolveImageUrl } from '@/lib/images';
@@ -63,6 +64,10 @@ export const HomeServices = ({ dict, locale }: SectionProps) => (
               </span>
               <h3>{service.title}</h3>
               <p>{service.summary}</p>
+              <span className={styles.serviceMore}>
+                {dict.home.services.detail}
+                <span aria-hidden="true"> →</span>
+              </span>
             </a>
           </li>
         ))}
@@ -124,19 +129,15 @@ export const HomeTestimonials = ({ dict, locale }: SectionProps) => {
           eyebrow={dict.home.testimonials.eyebrow}
           title={dict.home.testimonials.title}
         />
-        <ul className={styles.testimonialGrid}>
-          {items.map((item) => (
-            <li key={item.name} data-reveal>
-              <blockquote className={styles.quote}>
-                <p>“{item[locale]}”</p>
-                <footer>
-                  <strong>{item.name}</strong>
-                  {item.project && <span>{item.project}</span>}
-                </footer>
-              </blockquote>
-            </li>
-          ))}
-        </ul>
+        <Testimonials
+          items={items.map((item) => ({
+            quote: item[locale],
+            name: item.name,
+            project: item.project,
+          }))}
+          prev={dict.home.testimonials.prev}
+          next={dict.home.testimonials.next}
+        />
       </div>
     </section>
   );

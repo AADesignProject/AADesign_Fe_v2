@@ -3,19 +3,22 @@
 // Design tokens: the single source for colour, rhythm and breakpoints.
 // Use in modules with `@use '<relative>/styles/tokens' as *;`.
 
-$primary: #4f6f52;
-$primary-dark: #24372a;
-$ink: #171714;
-$accent: #b98142; // decoration, large text and dark backgrounds only
-$accent-light: #e3c49a; // accent text on dark backgrounds
-$accent-text: #8a5a22; // small accent text on light backgrounds (>= 4.5:1)
-$surface: #fcf9f3;
-$surface-muted: #ebe8e2;
-$surface-warm: #f1ede8;
-$border: rgba(36, 55, 42, 0.16);
+// Colours are CSS variables so a seasonal theme (`html[data-season]`, see
+// styles/seasons.scss) can recolour every component. Values: globals.scss.
+// Don't pass them to Sass colour functions; use color-mix() instead.
+$primary: var(--c-primary);
+$primary-dark: var(--c-primary-dark);
+$ink: var(--c-ink);
+$accent: var(--c-accent); // decoration, large text and dark backgrounds only
+$accent-light: var(--c-accent-light); // accent text on dark backgrounds
+$accent-text: var(--c-accent-text); // small accent text on light (>= 4.5:1)
+$surface: var(--c-surface);
+$surface-muted: var(--c-surface-muted);
+$surface-warm: var(--c-surface-warm);
+$border: var(--c-border);
 $border-light: rgba(255, 255, 255, 0.22);
 $white: #fff;
-$muted: #69675f; // body copy on light surfaces
+$muted: var(--c-muted); // body copy on light surfaces
 $muted-light: rgba(255, 255, 255, 0.72); // body copy on dark surfaces
 
 $max-width: 1440px;

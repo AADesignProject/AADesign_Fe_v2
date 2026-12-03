@@ -7,7 +7,7 @@
   z-index: 2600;
   width: 100%;
   border-bottom: 1px solid $border;
-  background: rgba(252, 249, 243, 0.96);
+  background: color-mix(in srgb, $surface 96%, transparent);
   color: $ink;
   transition:
     transform 0.4s cubic-bezier(0.22, 0.8, 0.2, 1),

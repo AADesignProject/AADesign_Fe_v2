@@ -29,10 +29,16 @@
     "office": "Văn phòng"
   },
   "stats": {
+    "years": "20",
     "items": [
-      { "value": "~20", "label": "Năm kinh nghiệm kiến trúc và nội thất" },
-      { "value": "{{projects}}", "label": "Dự án tiêu biểu trong hồ sơ" },
-      { "value": "{{cities}}", "label": "Tỉnh thành đã có công trình" }
+      {
+        "value": "{{years}}",
+        "label": "Gần hai thập kỷ làm nghề kiến trúc và nội thất"
+      },
+      {
+        "value": "{{projects}}",
+        "label": "Công trình tiêu biểu, trải dài từ Bắc vào Nam"
+      }
     ]
   },
   "cta": {
@@ -45,6 +51,7 @@
   "process": {
     "eyebrow": "Quy trình",
     "title": "Từ tư vấn đến bàn giao",
+    "illustration": "Hình minh họa: mặt bằng một ngôi nhà được dựng dần qua từng bước",
     "items": [
       {
         "title": "Tư vấn",
@@ -69,7 +76,13 @@
     ]
   },
   "faq": {
+    "eyebrow": "Hỏi đáp",
     "title": "Câu hỏi trước khi bắt đầu dự án",
+    "lead": "Những điều khách hàng hay hỏi nhất về thời gian, chi phí và thi công. Bấm để xem câu trả lời.",
+    "open": "Xem tất cả câu hỏi",
+    "close": "Đóng",
+    "askLead": "Chưa thấy câu trả lời bạn cần?",
+    "ask": "Hỏi trợ lý AA Design",
     "items": [
       {
         "question": "Thiết kế mất bao lâu?",
@@ -118,7 +131,8 @@
     "services": {
       "eyebrow": "Dịch vụ",
       "title": "Một đội ngũ, từ bản vẽ đến công trình",
-      "more": "Tìm hiểu dịch vụ"
+      "more": "Tìm hiểu dịch vụ",
+      "detail": "Xem chi tiết"
     },
     "founder": {
       "eyebrow": "Người sáng lập",
@@ -132,7 +146,9 @@
     },
     "testimonials": {
       "eyebrow": "Khách hàng",
-      "title": "Gia chủ nói về AA Design"
+      "title": "Gia chủ nói về AA Design",
+      "prev": "Câu trước",
+      "next": "Câu tiếp theo"
     }
   },
   "services": {
@@ -242,8 +258,7 @@
         }
       ]
     },
-    "servicesLink": "Xem các dịch vụ của AA Design",
-    "quote": "Trong mỗi công trình, công năng, thẩm mỹ và cảm xúc cần hòa làm một."
+    "servicesLink": "Xem các dịch vụ của AA Design"
   },
   "contact": {
     "eyebrow": "Liên hệ",
@@ -266,6 +281,7 @@
     "count": "{{count}} dự án",
     "empty": "Không có dự án phù hợp",
     "viewProject": "Xem dự án {{name}}",
+    "view": "Xem dự án",
     "filters": {
       "label": "Lọc dự án",
       "scope": "Hạng mục",
@@ -347,8 +363,29 @@
   },
   "floatingContact": {
     "label": "Liên hệ nhanh",
+    "open": "Mở liên hệ nhanh",
+    "close": "Đóng",
+    "hint": "Cần tư vấn? Hỏi AA Design ngay",
     "call": "Gọi {{phone}}",
-    "zalo": "Nhắn tin với AA Design qua Zalo"
+    "zalo": "Nhắn Zalo"
+  },
+  "chat": {
+    "open": "Hỏi trợ lý AA Design",
+    "close": "Đóng khung chat",
+    "title": "Trợ lý AA Design",
+    "subtitle": "Trả lời tự động bằng AI",
+    "greeting": "Xin chào! Mình là trợ lý của AA Design. Bạn muốn hỏi về dịch vụ, quy trình hay các công trình đã làm?",
+    "suggestions": [
+      "AA Design nhận những loại công trình nào?",
+      "Quy trình thiết kế gồm những bước nào?",
+      "Cho tôi xem vài biệt thự đã thiết kế"
+    ],
+    "placeholder": "Nhập câu hỏi của bạn…",
+    "send": "Gửi",
+    "thinking": "Đang trả lời…",
+    "error": "Trợ lý đang bận, bạn thử lại sau hoặc nhắn Zalo cho kiến trúc sư nhé.",
+    "rateLimited": "Bạn đã hỏi khá nhiều, vui lòng thử lại sau ít phút hoặc nhắn Zalo cho kiến trúc sư.",
+    "disclaimer": "Trợ lý AI có thể nhầm. Hãy xác nhận với kiến trúc sư qua Zalo hoặc điện thoại."
   },
   "seo": {
     "title_homepage": "Thiết kế & thi công nội thất cao cấp",
@@ -361,5 +398,13 @@
     "description_services": "AA Design thiết kế nội thất, thiết kế kiến trúc và thi công trọn gói cho biệt thự, căn hộ, văn phòng, khách sạn. Xem phạm vi công việc và dự án tiêu biểu.",
     "title_contact": "Liên hệ tư vấn thiết kế nội thất",
     "description_contact": "Liên hệ AA Design để được tư vấn thiết kế kiến trúc, nội thất và thi công trọn gói cho biệt thự, căn hộ, văn phòng, nhà hàng và khách sạn của bạn."
+  },
+  "seasons": {
+    "tet": {
+      "greeting": "Chúc mừng năm mới · Xuân Đinh Mùi 2027",
+      "ctaEyebrow": "Xuân Đinh Mùi 2027",
+      "ctaTitle": "Khởi công đầu xuân, đón nhà mới như ý",
+      "ctaDescription": "Trao đổi ý tưởng ngay trong những ngày đầu năm để có phương án sẵn sàng khi khởi công. Kiến trúc sư sẽ trao đổi trực tiếp qua điện thoại hoặc Zalo."
+    }
   }
 }

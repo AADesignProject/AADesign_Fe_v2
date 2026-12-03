@@ -51,13 +51,16 @@ export default async function ProfilePage({ params }: Props) {
 
       <section className={styles.hero}>
         <div className={styles.heroText}>
-          <span className={styles.eyebrow}>{p.hero.eyebrow}</span>
-          <h1>{p.hero.title}</h1>
-          <p className={styles.lead}>{p.hero.lead}</p>
+          <SectionHead
+            as="h1"
+            eyebrow={p.hero.eyebrow}
+            title={p.hero.title}
+            lead={p.hero.lead}
+          />
           <div className={styles.signature}>
             <span>{p.hero.founder}</span>
             <strong>{p.hero.name}</strong>
-            <em>{p.hero.role}</em>
+            <span className={styles.role}>{p.hero.role}</span>
           </div>
         </div>
         <Parallax className={styles.heroMedia}>
@@ -68,7 +71,7 @@ export default async function ProfilePage({ params }: Props) {
             preload
             quality={80}
             // The wide photo is cropped to a portrait arch.
-            sizes="(max-width: 1024px) 100vw, 50vw"
+            sizes="(max-width: 560px) 100vw, (max-width: 1024px) 520px, 45vw"
           />
         </Parallax>
       </section>
@@ -106,6 +109,11 @@ export default async function ProfilePage({ params }: Props) {
           <SectionHead
             eyebrow={p.philosophy.eyebrow}
             title={p.philosophy.title}
+            action={
+              <Button href={localePath(locale, '/services')} variant="link">
+                {p.servicesLink}
+              </Button>
+            }
           />
           <ol className={styles.principles}>
             {p.philosophy.items.map((item, index) => (
@@ -116,12 +124,6 @@ export default async function ProfilePage({ params }: Props) {
               </li>
             ))}
           </ol>
-          <blockquote className={styles.quote} data-reveal>
-            <p>“{p.quote}”</p>
-          </blockquote>
-          <Button href={localePath(locale, '/services')} variant="outline">
-            {p.servicesLink}
-          </Button>
         </div>
       </section>
 

@@ -1,7 +1,19 @@
 @use './tokens' as *;
+@use './seasons';
 
 :root {
   color-scheme: light;
+  --c-primary: #4f6f52;
+  --c-primary-dark: #24372a;
+  --c-ink: #171714;
+  --c-accent: #b98142;
+  --c-accent-light: #e3c49a;
+  --c-accent-text: #8a5a22;
+  --c-surface: #fcf9f3;
+  --c-surface-muted: #ebe8e2;
+  --c-surface-warm: #f1ede8;
+  --c-border: rgba(36, 55, 42, 0.16);
+  --c-muted: #69675f;
   --focus-ring: rgba(185, 129, 66, 0.55);
   --header-height: #{$header-height};
 
@@ -130,4 +142,16 @@ li {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+// View transitions (project filters, ProjectList): only the cards move; the
+// page itself must not cross-fade.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
 }

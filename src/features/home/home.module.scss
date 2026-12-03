@@ -38,6 +38,20 @@
   object-fit: cover;
 }
 
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+
+  &[data-playing] {
+    opacity: 1;
+  }
+}
+
 .heroOverlay {
   position: absolute;
   inset: 0;
@@ -64,6 +78,34 @@
     @include display;
     font-size: clamp(36px, 5.6vw, 92px);
     text-wrap: initial;
+  }
+}
+
+// Seasonal greeting above the title (see features/seasonal).
+.heroGreeting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(16px, 2vw, 24px);
+  color: $accent-light;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  animation: heroGreetingIn 1s $ease-out 0.9s both;
+
+  &::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+  }
+}
+
+@keyframes heroGreetingIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }
 
@@ -150,9 +192,10 @@
   gap: clamp(32px, 5vw, 64px) clamp(16px, 2vw, 32px);
 }
 
+// Title and copy share one row; the figures run underneath.
 .introTitle {
   @include heading;
-  grid-column: 1 / span 10;
+  grid-column: 1 / span 7;
 
   @include down(lg) {
     grid-column: 1 / -1;
@@ -160,7 +203,8 @@
 }
 
 .introText {
-  grid-column: 7 / -1;
+  grid-column: 9 / -1;
+  align-self: end;
   max-width: 52ch;
   color: $muted;
   font-size: 17px;
@@ -182,55 +226,95 @@
   padding-bottom: $section-space;
 }
 
-.featuredRows {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(56px, 6vw, 120px);
+// Lead project: full width, name set over the photo.
+.lead {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+  background: $surface-muted;
+  color: $white;
+
+  img {
+    object-fit: cover;
+    transition: transform 1.2s $ease-out;
+  }
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(23, 23, 20, 0) 45%,
+      rgba(23, 23, 20, 0.72) 100%
+    );
+    content: '';
+  }
+
+  @include down(md) {
+    aspect-ratio: 4 / 5;
+  }
 }
 
-.featuredRow {
+.leadCaption {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: clamp(20px, 3vw, 40px);
+
+  .captionMeta {
+    color: rgba(255, 255, 255, 0.82);
+  }
+}
+
+.leadName {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.6vw, 52px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+// Two columns; the right one starts lower so the rows stagger.
+.featuredGrid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: start;
-  column-gap: clamp(16px, 2vw, 32px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 4vw, 64px) clamp(20px, 3vw, 48px);
+  margin-top: clamp(40px, 4vw, 64px);
+
+  li:nth-child(even) {
+    margin-top: clamp(48px, 7vw, 112px);
+  }
 
   @include down(md) {
     grid-template-columns: 1fr;
-    row-gap: 48px;
+
+    li:nth-child(even) {
+      margin-top: 0;
+    }
   }
 }
 
 .card {
-  grid-column: var(--col);
-  will-change: transform;
-
-  &.dropped {
-    margin-top: clamp(72px, 7vw, 168px);
-  }
-
-  > a {
-    display: block;
-  }
-
-  @include down(md) {
-    grid-column: 1 / -1;
-
-    &.dropped {
-      margin-top: 0;
-    }
-  }
+  display: block;
 }
 
 .frame {
   position: relative;
   display: block;
   overflow: hidden;
-  aspect-ratio: var(--ratio);
+  aspect-ratio: 3 / 2;
   background: $surface-muted;
 
   img {
     object-fit: cover;
-    transition: transform 1s $ease-out;
+    transition: transform 1.2s $ease-out;
   }
 }
 
@@ -240,12 +324,12 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 4px 24px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 .captionName {
   font-family: var(--font-heading);
-  font-size: clamp(20px, 1.8vw, 26px);
+  font-size: clamp(22px, 2vw, 28px);
   line-height: 1.2;
 }
 
@@ -254,22 +338,27 @@
   flex-wrap: wrap;
   gap: 0 16px;
   color: $muted;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
 @media (hover: hover) {
-  .card > a:hover,
-  .card > a:focus-visible {
-    .frame img {
-      transform: scale(1.05);
-    }
+  .lead:is(:hover, :focus-visible) img,
+  .card:is(:hover, :focus-visible) img {
+    transform: scale(1.04);
+  }
 
-    .captionName {
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 6px;
-    }
+  .card:is(:hover, :focus-visible) .captionName {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead img,
+  .frame img {
+    transition: none;
   }
 }
 
@@ -323,7 +412,7 @@
   position: relative;
   display: block;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   background: $surface-muted;
 
   img {
@@ -333,6 +422,23 @@
 
   @include down(lg) {
     aspect-ratio: 16 / 9;
+  }
+}
+
+.serviceMore {
+  justify-self: start;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  font-size: 14px;
+  font-weight: 500;
+
+  span {
+    display: inline-block;
+    transition: transform 0.3s $ease-out;
+  }
+
+  .service:hover & span {
+    transform: translateX(4px);
   }
 }
 
@@ -403,8 +509,76 @@
   background: $surface-warm;
 }
 
-.testimonialGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: clamp(32px, 4vw, 56px);
+// One large italic quote, magazine pull-quote style.
+.testimonial {
+  max-width: 980px;
+
+  figure:not([hidden]) {
+    display: grid;
+    gap: 28px;
+    animation: quoteIn 0.6s $ease-out both;
+  }
+
+  blockquote p {
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 3vw, 42px);
+    font-style: italic;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  figcaption {
+    display: grid;
+    gap: 2px;
+    padding-left: 20px;
+    border-left: 2px solid $accent;
+    font-size: 15px;
+
+    span {
+      color: $muted;
+    }
+  }
+}
+
+.testimonialNav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  color: $muted;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+
+  button {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    border: 1px solid $border;
+    border-radius: 50%;
+    color: $ink;
+    cursor: pointer;
+    place-items: center;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease;
+
+    &:hover {
+      background: $ink;
+      color: $white;
+    }
+  }
+}
+
+@keyframes quoteIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial figure:not([hidden]) {
+    animation: none;
+  }
 }
